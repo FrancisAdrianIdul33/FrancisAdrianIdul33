@@ -1,242 +1,237 @@
-<div align="center">
-
-<!-- ANIMATED BANNER SVG -->
-<svg width="860" height="220" viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <!-- Background gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1" />
-      <stop offset="50%" style="stop-color:#0d0505;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#050d0d;stop-opacity:1" />
-    </linearGradient>
-
-    <!-- Cyan glow filter -->
-    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- Red glow filter -->
-    <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- Strong glow for name -->
-    <filter id="nameGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- Scanline pattern -->
-    <pattern id="scanlines" width="860" height="4" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="860" y2="0" stroke="#00ffff" stroke-width="0.15" stroke-opacity="0.08"/>
-    </pattern>
-
-    <!-- Grid pattern -->
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00ffff" stroke-width="0.3" stroke-opacity="0.12"/>
-    </pattern>
-
-    <!-- Clip path for banner -->
-    <clipPath id="bannerClip">
-      <rect width="860" height="220" rx="6" ry="6"/>
-    </clipPath>
-  </defs>
-
-  <g clip-path="url(#bannerClip)">
-    <!-- Background -->
-    <rect width="860" height="220" fill="url(#bgGrad)"/>
-
-    <!-- Grid overlay -->
-    <rect width="860" height="220" fill="url(#grid)"/>
-
-    <!-- Scanlines -->
-    <rect width="860" height="220" fill="url(#scanlines)"/>
-
-    <!-- Corner bracket decorations - TOP LEFT -->
-    <polyline points="10,30 10,10 30,10" fill="none" stroke="#ff2244" stroke-width="2.5" filter="url(#redGlow)"/>
-    <!-- TOP RIGHT -->
-    <polyline points="830,10 850,10 850,30" fill="none" stroke="#ff2244" stroke-width="2.5" filter="url(#redGlow)"/>
-    <!-- BOTTOM LEFT -->
-    <polyline points="10,190 10,210 30,210" fill="none" stroke="#ff2244" stroke-width="2.5" filter="url(#redGlow)"/>
-    <!-- BOTTOM RIGHT -->
-    <polyline points="830,210 850,210 850,190" fill="none" stroke="#ff2244" stroke-width="2.5" filter="url(#redGlow)"/>
-
-    <!-- Top horizontal accent line -->
-    <line x1="40" y1="10" x2="820" y2="10" stroke="#00ffff" stroke-width="0.8" stroke-opacity="0.4" filter="url(#cyanGlow)"/>
-    <!-- Bottom horizontal accent line -->
-    <line x1="40" y1="210" x2="820" y2="210" stroke="#00ffff" stroke-width="0.8" stroke-opacity="0.4" filter="url(#cyanGlow)"/>
-
-    <!-- Animated horizontal scanner beam -->
-    <rect x="0" y="0" width="860" height="2" fill="#00ffff" opacity="0.15">
-      <animateTransform attributeName="transform" type="translate" from="0,0" to="0,218" dur="3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.2;0.2;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite"/>
-    </rect>
-
-    <!-- Left side vertical accent -->
-    <line x1="30" y1="20" x2="30" y2="200" stroke="#00ffff" stroke-width="0.5" stroke-opacity="0.25"/>
-    <!-- Right side vertical accent -->
-    <line x1="830" y1="20" x2="830" y2="200" stroke="#00ffff" stroke-width="0.5" stroke-opacity="0.25"/>
-
-    <!-- Decorative dots - left -->
-    <circle cx="50" cy="110" r="2" fill="#ff2244" opacity="0.7" filter="url(#redGlow)">
-      <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="60" cy="110" r="1.5" fill="#ff2244" opacity="0.5">
-      <animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-    <!-- Decorative dots - right -->
-    <circle cx="810" cy="110" r="2" fill="#ff2244" opacity="0.7" filter="url(#redGlow)">
-      <animate attributeName="opacity" values="0.2;0.7;0.2" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="800" cy="110" r="1.5" fill="#ff2244" opacity="0.5">
-      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- STATUS label top-left -->
-    <text x="48" y="28" font-family="'Courier New', monospace" font-size="9" fill="#00ffff" opacity="0.6" letter-spacing="3">SYS::ONLINE</text>
-    <!-- STATUS label top-right -->
-    <text x="680" y="28" font-family="'Courier New', monospace" font-size="9" fill="#ff2244" opacity="0.6" letter-spacing="3">ACCESS::GRANTED</text>
-
-    <!-- Greeting text -->
-    <text x="430" y="72" text-anchor="middle" font-family="'Courier New', monospace" font-size="13"
-      fill="#00ffff" letter-spacing="5" filter="url(#cyanGlow)">
-      ✦ SELAMAT PAGI KAWANKU ✦
-      <animate attributeName="opacity" values="1;0.6;1" dur="2.5s" repeatCount="indefinite"/>
-    </text>
-
-    <!-- Horizontal divider -->
-    <line x1="180" y1="83" x2="680" y2="83" stroke="#ff2244" stroke-width="0.6" stroke-opacity="0.5"/>
-    <circle cx="180" cy="83" r="2" fill="#ff2244" opacity="0.7"/>
-    <circle cx="680" cy="83" r="2" fill="#ff2244" opacity="0.7"/>
-
-    <!-- MAIN NAME — layered for glitch effect -->
-    <!-- Shadow/glitch layer 1 (red shift) -->
-    <text x="433" y="135" text-anchor="middle" font-family="'Courier New', monospace" font-size="28"
-      font-weight="bold" fill="#ff2244" opacity="0.5" letter-spacing="2">
-      FRANCIS ADRIAN IDUL
-      <animate attributeName="x" values="433;436;432;433" keyTimes="0;0.3;0.6;1" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.5;0.8;0.3;0.5" dur="4s" repeatCount="indefinite"/>
-    </text>
-    <!-- Shadow/glitch layer 2 (cyan shift) -->
-    <text x="427" y="135" text-anchor="middle" font-family="'Courier New', monospace" font-size="28"
-      font-weight="bold" fill="#00ffff" opacity="0.3" letter-spacing="2">
-      FRANCIS ADRIAN IDUL
-      <animate attributeName="x" values="427;424;430;427" keyTimes="0;0.3;0.6;1" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;0.5;0.2;0.3" dur="4s" repeatCount="indefinite"/>
-    </text>
-    <!-- Main name layer -->
-    <text x="430" y="135" text-anchor="middle" font-family="'Courier New', monospace" font-size="28"
-      font-weight="bold" fill="#ffffff" letter-spacing="2" filter="url(#nameGlow)">
-      FRANCIS ADRIAN IDUL
-    </text>
-
-    <!-- Second divider -->
-    <line x1="180" y1="150" x2="680" y2="150" stroke="#ff2244" stroke-width="0.6" stroke-opacity="0.5"/>
-    <circle cx="180" cy="150" r="2" fill="#00ffff" opacity="0.7"/>
-    <circle cx="680" cy="150" r="2" fill="#00ffff" opacity="0.7"/>
-
-    <!-- Welcome text -->
-    <text x="430" y="175" text-anchor="middle" font-family="'Courier New', monospace" font-size="11"
-      fill="#00ffff" letter-spacing="4" opacity="0.85" filter="url(#cyanGlow)">
-      ◈  WELCOME TO MY REPOSITORY  ◈
-    </text>
-
-    <!-- Bottom status bar -->
-    <text x="48" y="200" font-family="'Courier New', monospace" font-size="8" fill="#00ffff" opacity="0.4" letter-spacing="2">
-      INIT::PROFILE_LOAD █████████░ 98%
-    </text>
-    <text x="630" y="200" font-family="'Courier New', monospace" font-size="8" fill="#ff2244" opacity="0.4" letter-spacing="2">
-      VER::2025.04.X
-    </text>
-
-    <!-- Animated blinking cursor bottom center -->
-    <rect x="420" y="205" width="20" height="2" fill="#00ffff" opacity="0.6">
-      <animate attributeName="opacity" values="0.6;0;0.6" dur="1s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-</svg>
+<!--                    SNAKE CONTRIBUTION ANIMATION               -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/FrancisAdrianIdul/FrancisAdrianIdul/output/github-snake-dark.svg" alt="Snake animation" width="100%"/>
+</p>
 
 ---
 
-<!-- STATS BADGES -->
-![Profile Views](https://komarev.com/ghpvc/?username=FrancisAdrianIdul&color=ff2244&style=flat-square&label=PROFILE+VIEWS)
-![GitHub followers](https://img.shields.io/github/followers/FrancisAdrianIdul?color=00ffff&style=flat-square&label=FOLLOWERS)
-![Stars](https://img.shields.io/github/stars/FrancisAdrianIdul?color=ff2244&style=flat-square&label=TOTAL+STARS)
+<!--                        HEADER BANNER                          -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,30&height=200&section=header&text=Francis%20Adrian%20Idul&fontSize=50&fontColor=00ffff&animation=fadeIn&fontAlignY=38&desc=Selamat%20Pagi%20Kawanku%20%7C%20Welcome%20to%20My%20Repository&descAlignY=58&descColor=ff2244&descSize=18" width="100%"/>
+</p>
+
+<!-- Animated typing roles -->
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&weight=700&size=22&pause=1000&color=00FFFF&center=true&vCenter=true&width=600&lines=Selamat+Pagi+Kawanku!+%F0%9F%91%8B;Nama+saya+Francis+Adrian+Idul;Student+%40+National+Business+School+Cagayan;Web+Developer+%F0%9F%92%BB;Sci-Fi+Enthusiast+%F0%9F%9A%80;Always+learning%2C+always+building+%E2%9A%A1" alt="Typing SVG" width="100%"/>
+</p>
+
+<!-- Live visitor counter + stats badges -->
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=FrancisAdrianIdul&style=for-the-badge&color=ff2244&label=PROFILE+VIEWS" alt="Profile Views"/>
+  <img src="https://img.shields.io/github/followers/FrancisAdrianIdul?style=for-the-badge&color=00ffff&labelColor=0a0a0a&label=FOLLOWERS" alt="Followers"/>
+  <img src="https://img.shields.io/github/stars/FrancisAdrianIdul?style=for-the-badge&color=ff2244&labelColor=0a0a0a&label=STARS" alt="Stars"/>
+</p>
+
+<!-- Random dev quote -->
+<p align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Dev Quote" width="100%"/>
+</p>
 
 ---
 
-<!-- TYPING ANIMATION via readme-typing-svg -->
-<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=18&duration=3000&pause=800&color=00FFFF&center=true&vCenter=true&width=700&lines=%3E+Initializing+profile...;%3E+Loading+data...;%3E+Student+%7C+Developer+%7C+Creator;%3E+National+Business+School+Cagayan;%3E+Welcome%2C+traveler.+System+is+online." alt="Typing SVG" />
+<!--                         ABOUT ME                              -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%A7%A0%20About%20Me&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<p align="center">
+  🎓 Student focused on <strong>web development, programming fundamentals, and digital systems</strong><br><br>
+  💻 Currently building projects at <strong>National Business School Cagayan</strong> and <strong>exploring full-stack development</strong><br><br>
+  🔍 Interested in how <strong>technology shapes modern systems and communication</strong>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center">🌏</td>
+    <td><strong>Based in</strong> Philippines 🇵🇭</td>
+    <td align="center">📚</td>
+    <td><strong>Studying</strong> @ National Business School Cagayan</td>
+  </tr>
+  <tr>
+    <td align="center">🎯</td>
+    <td><strong>Goal</strong> Developer + Innovator</td>
+    <td align="center">⚡</td>
+    <td><strong>Fun fact</strong> I think in code 🤖</td>
+  </tr>
+  <tr>
+    <td align="center">🔭</td>
+    <td><strong>Open to</strong> Collaborations</td>
+    <td align="center">💬</td>
+    <td><strong>Ask me about</strong> Web Dev & Projects</td>
+  </tr>
+</table>
 
 ---
 
-## `[ SYSTEM PROFILE ]`
+<!--                          SKILLS                               -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%E2%9A%A1%20Tech%20Stack&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<h3 align="center">Languages</h3>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,php,java,python&theme=dark" />
+</p>
+
+<h3 align="center">Databases</h3>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=mysql,sqlite&theme=dark" />
+</p>
+
+<h3 align="center">Tools & Frameworks</h3>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,bootstrap,figma,linux&theme=dark" />
+</p>
+
+<h3 align="center">⚙️ Proficiency Levels</h3>
+
+<p align="center">
+
+| Skill | Level | Progress |
+|-------|-------|----------|
+| HTML & CSS | Intermediate | ████████░░ 80% |
+| JavaScript | Intermediate | ███████░░░ 70% |
+| PHP | Intermediate | ███████░░░ 65% |
+| MySQL | Intermediate | ██████░░░░ 60% |
+| Java | Learning | █████░░░░░ 50% |
+| Python | Exploring | ████░░░░░░ 40% |
+
+</p>
+
+---
+
+<!--                       GITHUB STATS                            -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%93%8A%20GitHub%20Stats&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=FrancisAdrianIdul&theme=radical" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=FrancisAdrianIdul&theme=radical" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=FrancisAdrianIdul&theme=radical" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=FrancisAdrianIdul&theme=radical&utcOffset=8" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=FrancisAdrianIdul&theme=radical" width="100%"/>
+</p>
+
+---
+
+<!--                      ACTIVITY GRAPH                           -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%93%88%20Activity%20Graph&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=FrancisAdrianIdul&theme=react-dark&bg_color=0a0a0a&color=00ffff&line=ff2244&point=ffffff&area=true&hide_border=true&days=30" width="100%" />
+</p>
+
+---
+
+<!--                       STREAK STATS                            -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%94%A5%20Streak%20Stats&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=FrancisAdrianIdul&theme=radical&background=0a0a0a&border=ff2244&ring=00ffff&fire=ff2244&currStreakLabel=00ffff&sideLabels=ff2244" width="100%" />
+</p>
+
+---
+
+<!--                         PROJECTS                              -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%92%BC%20Projects&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
+
+<h3 align="center">💼 Personal Portfolio</h3>
+<p align="center">A personal portfolio designed to showcase my projects, skills, and background with a clean, responsive layout and smooth navigation.<br>
+<strong>Tech:</strong>
+  <img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white"/>
+  <img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
+</p>
+
+---
+
+<!--                   DEV JOURNEY ROADMAP                         -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%97%BA%EF%B8%8F%20My%20Dev%20Journey&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
 
 ```
-╔══════════════════════════════════════════════════════════╗
-║  OPERATOR  : Francis Adrian Idul                         ║
-║  STATUS    : Active                                      ║
-║  LOCATION  : Manolo Fortich, Philippines                        ║
-║  MISSION   : Learn. Build. Innovate.                     ║
-╚══════════════════════════════════════════════════════════╝
+2023  ──▶  Started studies @ National Business School Cagayan
+           └── Learned HTML, CSS, JavaScript basics
+
+2024  ──▶  Built first real projects
+           ├── 💼 Personal Portfolio Website
+           └── 📋 Group & individual coursework projects
+
+2025  ──▶  Deepening skills
+           ├── 🐍 Python exploration
+           ├── ☕ Java fundamentals
+           └── 🔐 Web systems & security interest unlocked
+
+2026+ ──▶  Goals ahead
+           ├── 🌐 Full-Stack Web Development
+           ├── 🔒 Secure & scalable applications
+           └── 🚀 Ship production-ready projects
 ```
 
 ---
 
-## `[ TECH STACK ]`
+<!--                       CURRENTLY LEARNING                      -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%93%98%20Currently%20Learning&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
 
-<div align="center">
+<p align="center">
+  📘 Fundamentals of Java and JavaScript<br>
+  🐍 Python exploration<br>
+  🌐 Web systems and back-end development<br>
+  🔐 Basics of web security
+</p>
 
-![HTML5](https://img.shields.io/badge/HTML5-ff2244?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-00ffff?style=for-the-badge&logo=css3&logoColor=black)
-![JavaScript](https://img.shields.io/badge/JavaScript-ff2244?style=for-the-badge&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-00ffff?style=for-the-badge&logo=python&logoColor=black)
-![Git](https://img.shields.io/badge/Git-ff2244?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-00ffff?style=for-the-badge&logo=github&logoColor=black)
-
-</div>
-
----
-
-## `[ GITHUB STATS ]`
-
-<div align="center">
-
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=FrancisAdrianIdul&show_icons=true&theme=radical&bg_color=0a0a0a&border_color=ff2244&title_color=00ffff&icon_color=ff2244&text_color=ffffff&hide_border=false" />
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FrancisAdrianIdul&layout=compact&theme=radical&bg_color=0a0a0a&border_color=00ffff&title_color=ff2244&text_color=ffffff" />
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-Learning-00ffff?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=0a0a0a"/>
+  <img src="https://img.shields.io/badge/Python-Exploring-ff2244?style=for-the-badge&logo=python&logoColor=white&labelColor=0a0a0a"/>
+  <img src="https://img.shields.io/badge/PHP-Intermediate-00ffff?style=for-the-badge&logo=php&logoColor=white&labelColor=0a0a0a"/>
+  <img src="https://img.shields.io/badge/Web%20Security-Interested-ff2244?style=for-the-badge&logo=hackthebox&logoColor=white&labelColor=0a0a0a"/>
+</p>
 
 ---
 
-## `[ STREAK ]`
+<!--                       PERSONAL MOTTO                          -->
+<p align="center">
 
-<div align="center">
+> *"The ones who are crazy enough to think they can change the world, are the ones who do."*
 
-<img src="https://streak-stats.demolab.com/?user=FrancisAdrianIdul&theme=radical&background=0a0a0a&border=ff2244&ring=00ffff&fire=ff2244&currStreakLabel=00ffff&sideLabels=ff2244" />
-
-</div>
+</p>
 
 ---
 
-<div align="center">
+<!--                          CONNECT                              -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=0,2,30&height=50&text=%F0%9F%93%A1%20Connect%20With%20Me&fontSize=24&fontColor=00ffff&animation=fadeIn" width="100%"/>
+</p>
 
-```
-> END OF TRANSMISSION _______________________________ [EOF]
-```
+<p align="center">
+  <a href="YOUR_LINKEDIN_URL"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://github.com/FrancisAdrianIdul"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" /></a>
+  <a href="mailto:YOUR_EMAIL"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white"/>
+</p>
 
-*"The ones who are crazy enough to think they can change the world, are the ones who do."*
+---
 
-</div>
+<p align="center">⭐️ <em>Feel free to explore my repositories and connect!</em></p>
+
+<!-- Animated footer wave -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,30&height=120&section=footer&text=Salamat+sa+pagbisita!&fontSize=20&fontColor=00ffff&animation=twinkling&fontAlignY=70" width="100%"/>
+</p>
