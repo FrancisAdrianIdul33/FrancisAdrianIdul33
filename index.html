@@ -1019,86 +1019,6 @@
 
     .expo-static span { color: var(--text-muted); font-size: 0.88rem; }
 
-    .expo-open {
-      position: absolute;
-      right: 0.85rem;
-      bottom: 0.85rem;
-      z-index: 5;
-      display: inline-flex;
-      text-decoration: none;
-    }
-
-    .expo-open-pill {
-      background-color: rgba(20, 23, 21, 0.9);
-      border: 1px solid var(--accent-yellow);
-      color: var(--accent-yellow);
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-      transition: var(--transition);
-    }
-
-    /* Click-to-activate layer + exit chip for interactive mode */
-    .expo-activate {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      padding: 0.85rem;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .expo-activate-hint {
-      background-color: rgba(20, 23, 21, 0.82);
-      color: var(--text-muted);
-      border: 1px solid var(--green-border);
-      padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .expo-preview.is-interactive .expo-activate,
-    .expo-preview.is-static .expo-activate { display: none; }
-
-    .expo-preview.is-interactive .expo-preview-frame { pointer-events: auto; }
-
-    .expo-preview.is-interactive {
-      outline: 2px solid var(--accent-yellow);
-      outline-offset: -2px;
-    }
-
-    .expo-exit {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.6rem;
-      z-index: 6;
-      display: none;
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--accent-yellow);
-      background-color: rgba(20, 23, 21, 0.92);
-      color: var(--accent-yellow);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .expo-preview.is-interactive .expo-exit { display: inline-flex; }
-
-    .expo-open:hover .expo-open-pill,
-    .expo-open:focus-visible .expo-open-pill {
-      background-color: var(--accent-yellow);
-      color: #0B0D0C;
-      transform: scale(1.06);
-    }
-
     /* Logo splash intro inside the preview container (2s hold, then fade) */
     .expo-splash {
       position: absolute;
@@ -1636,15 +1556,8 @@
               <div class="expo-static" aria-hidden="true">
                 <span class="expo-logo-badge"><img src="images/adlawatt-logo.png" alt="" width="342" height="160" /></span>
                 <strong>AdlaWatt Interactive Prototype</strong>
-                <span>Click to view the GitHub repo</span>
+                <span>Expo App Prototype</span>
               </div>
-              <button type="button" class="expo-activate" id="expoActivate" aria-label="Use the AdlaWatt demo">
-                <span class="expo-activate-hint">Tap to use demo</span>
-              </button>
-              <button type="button" class="expo-exit" id="expoExit" aria-label="Exit interactive demo">✕ Exit demo</button>
-              <a class="expo-open" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer" aria-label="View the AdlaWatt app source on GitHub (opens in new tab)">
-                <span class="expo-open-pill">GitHub Repo ↗</span>
-              </a>
             </div>
             <div class="project-meta">
               <div class="expo-card-head">
@@ -2009,11 +1922,8 @@
       if (expoPreview) {
         const expoFrame = document.getElementById('expoPreviewFrame');
         const expoSplash = document.getElementById('expoSplash');
-        const expoActivateBtn = document.getElementById('expoActivate');
-        const expoExitBtn = document.getElementById('expoExit');
         const expoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let expoInView = false;
-        let interactive = false;
         let tourGen = 0;
         let splashTimer = null;
 
@@ -2062,7 +1972,7 @@
         }
 
         function tourAlive(gen) {
-          return gen === tourGen && expoInView && !interactive && !document.hidden && !expoMotion.matches;
+          return gen === tourGen && expoInView && !document.hidden && !expoMotion.matches;
         }
 
         function demoEl(id) {
@@ -2140,7 +2050,7 @@
 
         function startLoop() {
           tourGen++;
-          if (!expoInView || interactive || document.hidden || expoMotion.matches) return;
+          if (!expoInView || document.hidden || expoMotion.matches) return;
           const gen = tourGen;
           callDemo('stopDemo');
           // Align the first tour cycle with the splash fade-out (~2.1s).
@@ -2152,29 +2062,8 @@
           callDemo('stopDemo');
         }
 
-        function activateDemo() {
-          if (interactive || expoMotion.matches) return;
-          interactive = true;
-          tourGen++;
-          hideSplash();
-          callDemo('stopDemo');
-          expoPreview.classList.add('is-interactive');
-          expoFrame.removeAttribute('tabindex');
-          try { expoFrame.focus({ preventScroll: true }); } catch (err) {}
-        }
-
-        function deactivateDemo(restartTour) {
-          interactive = false;
-          tourGen++;
-          expoPreview.classList.remove('is-interactive');
-          expoFrame.setAttribute('tabindex', '-1');
-          callDemo('resetDemo');
-          if (restartTour) { playSplash(); startLoop(); }
-        }
-
         function applyMotionPreference() {
           if (expoMotion.matches) {
-            if (interactive) deactivateDemo(false);
             stopLoop();
             hideSplash();
             expoPreview.classList.add('is-static');
@@ -2213,14 +2102,11 @@
         const expoObserver = new IntersectionObserver((entries) => {
           expoInView = entries[0].isIntersecting;
           if (expoInView) { fitPreview(); playSplash(); startLoop(); }
-          else if (interactive) { deactivateDemo(false); hideSplash(); }
           else { stopLoop(); hideSplash(); }
         }, { threshold: 0.2 });
         expoObserver.observe(expoPreview);
 
         expoSplash.addEventListener('click', hideSplash);
-        expoActivateBtn.addEventListener('click', activateDemo);
-        expoExitBtn.addEventListener('click', () => deactivateDemo(true));
 
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) stopLoop(); else startLoop();
