@@ -1021,15 +1021,10 @@
 
     .expo-open {
       position: absolute;
-      inset: 0;
-      z-index: 4;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 1rem;
-      border: none;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.38), transparent 48%);
-      cursor: pointer;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      z-index: 5;
+      display: inline-flex;
       text-decoration: none;
     }
 
@@ -1037,13 +1032,65 @@
       background-color: rgba(20, 23, 21, 0.9);
       border: 1px solid var(--accent-yellow);
       color: var(--accent-yellow);
-      padding: 0.6rem 1.15rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
       transition: var(--transition);
     }
+
+    /* Click-to-activate layer + exit chip for interactive mode */
+    .expo-activate {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0.85rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .expo-activate-hint {
+      background-color: rgba(20, 23, 21, 0.82);
+      color: var(--text-muted);
+      border: 1px solid var(--green-border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .expo-preview.is-interactive .expo-activate,
+    .expo-preview.is-static .expo-activate { display: none; }
+
+    .expo-preview.is-interactive .expo-preview-frame { pointer-events: auto; }
+
+    .expo-preview.is-interactive {
+      outline: 2px solid var(--accent-yellow);
+      outline-offset: -2px;
+    }
+
+    .expo-exit {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      z-index: 6;
+      display: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-yellow);
+      background-color: rgba(20, 23, 21, 0.92);
+      color: var(--accent-yellow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .expo-preview.is-interactive .expo-exit { display: inline-flex; }
 
     .expo-open:hover .expo-open-pill,
     .expo-open:focus-visible .expo-open-pill {
@@ -1591,6 +1638,10 @@
                 <strong>AdlaWatt Interactive Prototype</strong>
                 <span>Click to view the GitHub repo</span>
               </div>
+              <button type="button" class="expo-activate" id="expoActivate" aria-label="Use the AdlaWatt demo">
+                <span class="expo-activate-hint">Tap to use demo</span>
+              </button>
+              <button type="button" class="expo-exit" id="expoExit" aria-label="Exit interactive demo">✕ Exit demo</button>
               <a class="expo-open" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer" aria-label="View the AdlaWatt app source on GitHub (opens in new tab)">
                 <span class="expo-open-pill">GitHub Repo ↗</span>
               </a>
@@ -1958,9 +2009,12 @@
       if (expoPreview) {
         const expoFrame = document.getElementById('expoPreviewFrame');
         const expoSplash = document.getElementById('expoSplash');
+        const expoActivateBtn = document.getElementById('expoActivate');
+        const expoExitBtn = document.getElementById('expoExit');
         const expoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let expoInView = false;
-        let loopTimer = null;
+        let interactive = false;
+        let tourGen = 0;
         let splashTimer = null;
 
         function callDemo(fnName) {
@@ -1982,9 +2036,8 @@
             }
             const rect = phone.getBoundingClientRect();
             if (!rect.height) return;
-            // Zoom past full-height fit (top-aligned) so the phone dominates
-            // the landscape frame like a video crop, not a miniature web page.
-            const scale = (stageH * 1.35) / rect.height;
+            // Fit the FULL phone height into the stage (whole device visible).
+            const scale = stageH / rect.height;
             const tx = stageW / 2 - (rect.left + rect.width / 2) * scale;
             const ty = -rect.top * scale;
             expoFrame.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
@@ -2008,29 +2061,120 @@
           expoSplash.classList.remove('is-visible');
         }
 
-        function loopCycle() {
-          if (!expoInView || document.hidden || expoMotion.matches) return;
-          fitPreview();
-          callDemo('runAnimatedDemo');
-          loopTimer = setTimeout(loopCycle, 7000);
+        function tourAlive(gen) {
+          return gen === tourGen && expoInView && !interactive && !document.hidden && !expoMotion.matches;
+        }
+
+        function demoEl(id) {
+          try { return expoFrame.contentDocument?.getElementById(id) || null; }
+          catch (err) { return null; }
+        }
+
+        function callDemoTab(tab) {
+          try {
+            const win = expoFrame.contentWindow;
+            if (win && typeof win.switchTab === 'function') win.switchTab(tab);
+          } catch (err) { /* cross-origin: tour simply no-ops */ }
+        }
+
+        function tourSleep(ms) {
+          return new Promise((resolve) => setTimeout(resolve, ms));
+        }
+
+        async function waitForDemoEl(id, timeoutMs) {
+          const start = Date.now();
+          while (Date.now() - start < timeoutMs) {
+            const el = demoEl(id);
+            if (el && !el.classList.contains('hidden')) return el;
+            await tourSleep(120);
+          }
+          return null;
+        }
+
+        async function typeInto(el, text) {
+          if (!el) return;
+          try { el.focus({ preventScroll: true }); } catch (err) {}
+          el.value = '';
+          for (const ch of text) {
+            el.value += ch;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            await tourSleep(110);
+          }
+        }
+
+        // Idle tour: cycles ONLY the prototype's existing screens
+        // (dashboard, electronics, analytics, menu + plug-in form).
+        async function runTour(gen) {
+          while (tourAlive(gen)) {
+            fitPreview();
+            callDemo('resetDemo');
+            await tourSleep(600);
+            if (!tourAlive(gen)) return;
+            callDemo('runAnimatedDemo');
+            const modal = await waitForDemoEl('plugModal', 3500);
+            if (!tourAlive(gen)) return;
+            if (modal) {
+              await typeInto(demoEl('formName'), 'Stand Fan');
+              if (!tourAlive(gen)) return;
+              await typeInto(demoEl('formWatts'), '45');
+              if (!tourAlive(gen)) return;
+              await tourSleep(600);
+              if (!tourAlive(gen)) return;
+              try { demoEl('plugForm')?.requestSubmit(); } catch (err) {}
+              await tourSleep(900);
+              if (!tourAlive(gen)) return;
+            }
+            callDemoTab('electronics');
+            await tourSleep(2800);
+            if (!tourAlive(gen)) return;
+            callDemoTab('analytics');
+            await tourSleep(2800);
+            if (!tourAlive(gen)) return;
+            callDemoTab('menu');
+            await tourSleep(2800);
+            if (!tourAlive(gen)) return;
+            callDemoTab('dashboard');
+            await tourSleep(1200);
+          }
         }
 
         function startLoop() {
-          clearTimeout(loopTimer);
-          if (!expoInView || document.hidden || expoMotion.matches) return;
-          // Restart the demo aligned with the splash fade-out (~2.1s).
+          tourGen++;
+          if (!expoInView || interactive || document.hidden || expoMotion.matches) return;
+          const gen = tourGen;
           callDemo('stopDemo');
-          loopTimer = setTimeout(loopCycle, 2100);
+          // Align the first tour cycle with the splash fade-out (~2.1s).
+          setTimeout(() => { if (gen === tourGen) runTour(gen); }, 2100);
         }
 
         function stopLoop() {
-          clearTimeout(loopTimer);
-          loopTimer = null;
+          tourGen++;
           callDemo('stopDemo');
+        }
+
+        function activateDemo() {
+          if (interactive || expoMotion.matches) return;
+          interactive = true;
+          tourGen++;
+          hideSplash();
+          callDemo('stopDemo');
+          expoPreview.classList.add('is-interactive');
+          expoFrame.removeAttribute('tabindex');
+          try { expoFrame.focus({ preventScroll: true }); } catch (err) {}
+        }
+
+        function deactivateDemo(restartTour) {
+          interactive = false;
+          tourGen++;
+          expoPreview.classList.remove('is-interactive');
+          expoFrame.setAttribute('tabindex', '-1');
+          callDemo('resetDemo');
+          if (restartTour) { playSplash(); startLoop(); }
         }
 
         function applyMotionPreference() {
           if (expoMotion.matches) {
+            if (interactive) deactivateDemo(false);
             stopLoop();
             hideSplash();
             expoPreview.classList.add('is-static');
@@ -2069,11 +2213,14 @@
         const expoObserver = new IntersectionObserver((entries) => {
           expoInView = entries[0].isIntersecting;
           if (expoInView) { fitPreview(); playSplash(); startLoop(); }
+          else if (interactive) { deactivateDemo(false); hideSplash(); }
           else { stopLoop(); hideSplash(); }
         }, { threshold: 0.2 });
         expoObserver.observe(expoPreview);
 
         expoSplash.addEventListener('click', hideSplash);
+        expoActivateBtn.addEventListener('click', activateDemo);
+        expoExitBtn.addEventListener('click', () => deactivateDemo(true));
 
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) stopLoop(); else startLoop();
