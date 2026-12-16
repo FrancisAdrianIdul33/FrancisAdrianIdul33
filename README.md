@@ -29,4 +29,4 @@ work showcase, and contact.
 ## Connect
 
 - GitHub: [@FrancisAdrianIdul33](https://github.com/FrancisAdrianIdul33)
-- <!-- TODO: add LinkedIn URL and email -->
+- LinkedIn: [Francis Adrian Idul](https://www.linkedin.com/in/francis-adrian-idul-b6ba09456/)
