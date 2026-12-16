@@ -53,13 +53,18 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .modal-enter { animation: modalSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+  
+    body.embed-mode { padding: 0 !important; background: #F4EEDB; }
+    body.embed-mode aside,
+    body.embed-mode #embedHideBar { display: none !important; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 md:p-6">
+  <script>if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed-mode');</script>
   <div class="max-w-6xl mx-auto space-y-4">
 
     <!-- TOP QUICK ACTION BAR -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div id="embedHideBar" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
         <div>
