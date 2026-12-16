@@ -413,6 +413,20 @@
       pointer-events: none;
     }
 
+    .blank-canvas.has-video {
+      border: 1px solid var(--green-border);
+    }
+
+    .blank-canvas video.showcase-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #0E1210;
+      cursor: pointer;
+    }
+
     .placeholder-overlay {
       z-index: 1;
       display: flex;
@@ -1406,19 +1420,16 @@
 
           <!-- Slot 2: 3D Art -->
           <article class="image-slot-card">
-            <div class="blank-canvas project-aspect" id="slot-work-2">
-              <!-- TODO: Add this project's image here; add class "has-image" to the .blank-canvas div. -->
-              <!-- <img src="images/3d-project.jpg" alt="3D Render Preview" class="user-uploaded-img" /> -->
-              <div class="placeholder-overlay">
-                <div class="placeholder-icon">＋</div>
-                <div class="placeholder-label">3D Render Slot</div>
-                <div class="placeholder-dims mono">16:10 Blank Frame</div>
-              </div>
+            <div class="blank-canvas project-aspect has-video" id="slot-work-2">
+              <video id="showcase3dVideo" class="showcase-video" muted loop playsinline preload="metadata" poster="videos/3d-environment-poster.jpg" aria-label="Looping 3D environment animation showcase. Click to play or pause.">
+                <source src="videos/3d-environment-animation.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
             </div>
             <div class="project-meta">
               <span class="project-category mono">3D Artist • Blender &amp; AutoCAD</span>
               <h3 class="project-title">3D Environment / Asset Render</h3>
-              <p class="project-desc">Placeholder for your 3D modeling, lighting, and CAD architectural compositions.</p>
+              <p class="project-desc">Looping Blender 3D environment animations — click the video to play or pause.</p>
             </div>
           </article>
 
@@ -1695,6 +1706,56 @@
 
         showToast('Portfolio summary copied to clipboard!');
       });
+
+      /* ----------------------------------------------------------------------
+         SHOWCASE 3D VIDEO PLAYLIST (sequential loop, pause offscreen)
+         ---------------------------------------------------------------------- */
+      const showcaseVideo = document.getElementById('showcase3dVideo');
+      if (showcaseVideo) {
+        const playlist = [
+          'videos/3d-environment-animation.mp4',
+          'videos/3d-environment-trends.mp4'
+        ];
+        let clipIndex = 0;
+        let inView = false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let wantPlay = !reduceMotion.matches;
+
+        // JS manages the playlist; the markup loop attribute is the no-JS fallback.
+        showcaseVideo.loop = false;
+
+        function syncPlayback() {
+          if (wantPlay && inView && !document.hidden) {
+            showcaseVideo.play().catch(() => {});
+          } else {
+            showcaseVideo.pause();
+          }
+        }
+
+        showcaseVideo.addEventListener('ended', () => {
+          clipIndex = (clipIndex + 1) % playlist.length;
+          showcaseVideo.src = playlist[clipIndex];
+          showcaseVideo.poster = clipIndex === 0 ? 'videos/3d-environment-poster.jpg' : '';
+          showcaseVideo.load();
+          syncPlayback();
+        });
+
+        showcaseVideo.addEventListener('click', () => {
+          wantPlay = !wantPlay;
+          syncPlayback();
+        });
+
+        const videoObserver = new IntersectionObserver((entries) => {
+          inView = entries[0].isIntersecting;
+          syncPlayback();
+        }, { threshold: 0.2 });
+        videoObserver.observe(showcaseVideo);
+
+        document.addEventListener('visibilitychange', syncPlayback);
+        reduceMotion.addEventListener?.('change', (event) => {
+          if (event.matches) { wantPlay = false; syncPlayback(); }
+        });
+      }
 
       /* ----------------------------------------------------------------------
          6. TOAST HELPER
