@@ -906,6 +906,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
+      align-items: start;
     }
 
     .project-meta {
@@ -932,6 +933,155 @@
     .project-desc {
       font-size: 0.86rem;
       color: var(--text-muted);
+    }
+
+    /* AdlaWatt Expo app card: live prototype preview + lightbox */
+    .expo-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .expo-logo-badge {
+      display: inline-flex;
+      line-height: 0;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 0.4rem 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .expo-logo-badge img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .expo-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--green-border);
+      background-color: #0E1210;
+    }
+
+    .expo-preview-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1200px;
+      height: 900px;
+      border: 0;
+      background-color: #F4EEDB;
+      pointer-events: none;
+      transform-origin: 0 0;
+    }
+
+    .expo-static {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-align: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--bg-card) 100%);
+    }
+
+    .expo-preview.is-static .expo-static { display: flex; }
+
+    .expo-static .expo-logo-badge img { height: 52px; }
+
+    .expo-static strong { color: var(--text-main); }
+
+    .expo-static span { color: var(--text-muted); font-size: 0.88rem; }
+
+    .expo-open {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.38), transparent 48%);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .expo-open-pill {
+      background-color: rgba(20, 23, 21, 0.9);
+      border: 1px solid var(--accent-yellow);
+      color: var(--accent-yellow);
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+      transition: var(--transition);
+    }
+
+    .expo-open:hover .expo-open-pill,
+    .expo-open:focus-visible .expo-open-pill {
+      background-color: var(--accent-yellow);
+      color: #0B0D0C;
+      transform: scale(1.06);
+    }
+
+    /* AdlaWatt demo lightbox */
+    .demo-lightbox {
+      width: min(1200px, 96vw);
+      height: min(900px, 92vh);
+      max-height: 92vh;
+      padding: 0;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--green-border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .demo-lightbox[open] { display: flex; }
+
+    .demo-lightbox::backdrop { background-color: rgba(0, 0, 0, 0.88); }
+
+    .expo-newtab { color: var(--accent-yellow); }
+
+    .demo-lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      background-color: var(--green-dark);
+      border-bottom: 1px solid var(--green-border);
+      flex-shrink: 0;
+    }
+
+    .demo-lightbox-close {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--accent-yellow);
+      color: #0B0D0C;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .demo-lightbox iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background-color: #F4EEDB;
     }
 
     /* ==========================================================================
@@ -1400,21 +1550,28 @@
         </div>
 
         <div class="showcase-grid">
-          <!-- Slot 1: Web & App Development -->
+          <!-- Slot 1: Web & App Development (AdlaWatt Expo app — live HTML demo) -->
           <article class="image-slot-card">
-            <div class="blank-canvas project-aspect" id="slot-work-1">
-              <!-- TODO: Add this project's image here; add class "has-image" to the .blank-canvas div. -->
-              <!-- <img src="images/web-project.jpg" alt="Web and App Project Preview" class="user-uploaded-img" /> -->
-              <div class="placeholder-overlay">
-                <div class="placeholder-icon">＋</div>
-                <div class="placeholder-label">Web / Mobile App Slot</div>
-                <div class="placeholder-dims mono">16:10 Blank Frame</div>
+            <div class="expo-card-head">
+              <span class="expo-logo-badge"><img src="images/adlawatt-logo.png" alt="AdlaWatt logo" width="342" height="160" /></span>
+              <div>
+                <span class="project-category mono">Web &amp; App Development • Expo</span>
+                <h3 class="project-title">AdlaWatt — Expo App Prototype</h3>
               </div>
             </div>
+            <div class="expo-preview" id="expoPreview">
+              <iframe class="expo-preview-frame" id="expoPreviewFrame" src="demo/adlawatt-prototype.html" title="AdlaWatt interactive prototype preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+              <div class="expo-static" aria-hidden="true">
+                <span class="expo-logo-badge"><img src="images/adlawatt-logo.png" alt="" width="342" height="160" /></span>
+                <strong>AdlaWatt Interactive Prototype</strong>
+                <span>Click to open the live demo</span>
+              </div>
+              <button type="button" class="expo-open" id="openAdlawattDemo" aria-haspopup="dialog" aria-controls="adlawattLightbox">
+                <span class="expo-open-pill">▶ Open Interactive Demo</span>
+              </button>
+            </div>
             <div class="project-meta">
-              <span class="project-category mono">Web &amp; App Development</span>
-              <h3 class="project-title">Featured Full-Stack / Expo App</h3>
-              <p class="project-desc">Placeholder for your React, TypeScript, PHP, or Expo mobile application showcase.</p>
+              <p class="project-desc">Interactive prototype of our Expo solar-monitoring app — live battery &amp; solar telemetry, appliance load management, overload alerts, and CSV/PDF exports. <a class="expo-newtab" href="demo/adlawatt-prototype.html" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></p>
             </div>
           </article>
 
@@ -1506,6 +1663,15 @@
       <p>© <span id="currentYear"></span> Francis Adrian Idul. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
+
+  <!-- AdlaWatt live demo lightbox -->
+  <dialog class="demo-lightbox" id="adlawattLightbox" aria-labelledby="adlawattLightboxTitle">
+    <div class="demo-lightbox-bar">
+      <strong id="adlawattLightboxTitle">AdlaWatt — Interactive Prototype</strong>
+      <button type="button" class="demo-lightbox-close" id="adlawattLightboxClose" aria-label="Close AdlaWatt demo">×</button>
+    </div>
+    <iframe id="adlawattDemoFrame" title="AdlaWatt interactive prototype demo"></iframe>
+  </dialog>
 
   <!-- Custom Non-Blocking Toast Message -->
   <div class="toast" id="toast">Notification</div>
@@ -1757,6 +1923,138 @@
         reduceMotion.addEventListener?.('change', (event) => {
           if (event.matches) { wantPlay = false; syncPlayback(); }
         });
+      }
+
+      /* ----------------------------------------------------------------------
+         ADLAWATT EXPO DEMO PREVIEW LOOP & LIGHTBOX
+         ---------------------------------------------------------------------- */
+      const expoPreview = document.getElementById('expoPreview');
+      if (expoPreview) {
+        const expoFrame = document.getElementById('expoPreviewFrame');
+        const expoOpenBtn = document.getElementById('openAdlawattDemo');
+        const demoDialog = document.getElementById('adlawattLightbox');
+        const demoFrame = document.getElementById('adlawattDemoFrame');
+        const expoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let expoInView = false;
+        let demoOpen = false;
+        let loopTimer = null;
+
+        function callDemo(fnName) {
+          try {
+            const win = expoFrame.contentWindow;
+            if (win && typeof win[fnName] === 'function') win[fnName]();
+          } catch (err) { /* cross-origin (e.g. file://): CSS animations still play */ }
+        }
+
+        function fitPreview() {
+          try {
+            const doc = expoFrame.contentDocument;
+            const phone = doc && doc.getElementById('adlawattPhone');
+            const stageW = expoPreview.clientWidth;
+            const stageH = expoPreview.clientHeight;
+            if (!phone || !stageW || !stageH) {
+              expoFrame.style.transform = 'scale(0.45)';
+              return;
+            }
+            const rect = phone.getBoundingClientRect();
+            if (!rect.height) return;
+            // Zoom past full-height fit (top-aligned) so the phone dominates
+            // the landscape frame like a video crop, not a miniature web page.
+            const scale = (stageH * 1.35) / rect.height;
+            const tx = stageW / 2 - (rect.left + rect.width / 2) * scale;
+            const ty = -rect.top * scale;
+            expoFrame.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+          } catch (err) {
+            expoFrame.style.transform = 'scale(0.45)';
+          }
+        }
+
+        function loopCycle() {
+          if (!expoInView || demoOpen || document.hidden || expoMotion.matches) return;
+          fitPreview();
+          callDemo('runAnimatedDemo');
+          loopTimer = setTimeout(loopCycle, 7000);
+        }
+
+        function startLoop() {
+          clearTimeout(loopTimer);
+          if (!expoInView || demoOpen || document.hidden || expoMotion.matches) return;
+          loopCycle();
+        }
+
+        function stopLoop() {
+          clearTimeout(loopTimer);
+          loopTimer = null;
+          callDemo('stopDemo');
+        }
+
+        function applyMotionPreference() {
+          if (expoMotion.matches) {
+            stopLoop();
+            expoPreview.classList.add('is-static');
+            expoFrame.removeAttribute('src');
+          } else {
+            expoPreview.classList.remove('is-static');
+            if (!expoFrame.getAttribute('src')) {
+              expoFrame.setAttribute('src', 'demo/adlawatt-prototype.html');
+            }
+            fitPreview();
+            startLoop();
+          }
+        }
+
+        expoFrame.addEventListener('load', () => {
+          fitPreview();
+          // Re-fit after the prototype's Tailwind CDN finishes styling its layout,
+          // and whenever the phone frame inside the prototype resizes.
+          [300, 1000, 2500, 5000].forEach((delay) => setTimeout(fitPreview, delay));
+          try {
+            const phoneEl = expoFrame.contentDocument?.getElementById('adlawattPhone');
+            const InnerResizeObserver = expoFrame.contentWindow?.ResizeObserver;
+            if (phoneEl && InnerResizeObserver) {
+              new InnerResizeObserver(fitPreview).observe(phoneEl);
+            }
+          } catch (err) { /* cross-origin: timed refits above still apply */ }
+          startLoop();
+        });
+
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(fitPreview).observe(expoPreview);
+        } else {
+          window.addEventListener('resize', fitPreview);
+        }
+
+        const expoObserver = new IntersectionObserver((entries) => {
+          expoInView = entries[0].isIntersecting;
+          if (expoInView) { fitPreview(); startLoop(); } else { stopLoop(); }
+        }, { threshold: 0.2 });
+        expoObserver.observe(expoPreview);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopLoop(); else startLoop();
+        });
+        expoMotion.addEventListener?.('change', applyMotionPreference);
+
+        expoOpenBtn.addEventListener('click', () => {
+          if (!demoFrame.getAttribute('src')) {
+            demoFrame.setAttribute('src', 'demo/adlawatt-prototype.html');
+          }
+          demoOpen = true;
+          stopLoop();
+          if (typeof demoDialog.showModal === 'function') demoDialog.showModal();
+          else demoDialog.setAttribute('open', '');
+        });
+
+        document.getElementById('adlawattLightboxClose').addEventListener('click', () => demoDialog.close());
+        demoDialog.addEventListener('click', (event) => {
+          if (event.target === demoDialog) demoDialog.close();
+        });
+        demoDialog.addEventListener('close', () => {
+          demoOpen = false;
+          startLoop();
+        });
+
+        applyMotionPreference();
       }
 
       /* ----------------------------------------------------------------------
