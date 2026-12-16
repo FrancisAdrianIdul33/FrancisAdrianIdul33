@@ -704,6 +704,188 @@
     }
 
     /* ==========================================================================
+       CERTIFICATES CAROUSEL
+       ========================================================================== */
+    .carousel {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .carousel-stage {
+      position: relative;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--green-border);
+      background: var(--bg-card);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      aspect-ratio: 1414 / 1000;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      line-height: 0;
+    }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #101312;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--green-border);
+      background-color: rgba(20, 23, 21, 0.88);
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .carousel-btn.prev { left: 0.75rem; }
+    .carousel-btn.next { right: 0.75rem; }
+
+    .carousel-btn:hover {
+      background-color: var(--green-mid);
+      border-color: var(--accent-yellow);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      text-align: center;
+      margin: 1rem auto 0.25rem;
+      min-height: 3.4rem;
+    }
+
+    .carousel-caption strong {
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .carousel-caption span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--green-bright);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .carousel-dot:hover { border-color: var(--accent-yellow); }
+
+    .carousel-dot.active {
+      background-color: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      box-shadow: 0 0 10px var(--accent-yellow-glow);
+    }
+
+    .carousel-counter {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Certificate lightbox */
+    .cert-lightbox {
+      width: min(1100px, 94vw);
+      max-height: 92vh;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--green-border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .cert-lightbox::backdrop {
+      background-color: rgba(0, 0, 0, 0.88);
+    }
+
+    .cert-lightbox img {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    .cert-lightbox-close {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.75rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--green-border);
+      background-color: var(--accent-yellow);
+      color: #0B0D0C;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .cert-lightbox-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      text-align: center;
+      margin-top: 0.85rem;
+    }
+
+    .cert-lightbox-caption span { color: var(--text-muted); }
+
+    @media (max-width: 680px) {
+      .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+      }
+    }
+
+    /* ==========================================================================
        PROJECT / ARTWORK SHOWCASE (INTENTIONAL BLANK SLOTS)
        ========================================================================== */
     .showcase-grid {
@@ -884,6 +1066,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="nav-link active">About</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#certificates" class="nav-link">Certificates</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#showcase" class="nav-link">Showcase</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -1034,12 +1217,84 @@
     <hr class="section-divider" />
 
     <!-- ======================================================================
+         CERTIFICATES CAROUSEL SECTION
+         ====================================================================== -->
+    <section id="certificates">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">03 // Credentials</span>
+          <h2 class="section-title">Certificates &amp; Seminars</h2>
+          <p class="section-subtitle">
+            Webinar and seminar certificates from 2026. Use the arrows, dots, swipe, or keyboard to browse — click a certificate to view it full size.
+          </p>
+        </div>
+
+        <div class="carousel" id="certCarousel" tabindex="0" aria-roledescription="carousel" aria-label="Certificates carousel">
+          <div class="carousel-stage">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="certTrack">
+                <button type="button" class="carousel-slide" data-title="IntelliNext 2026: From Principles to Progress in Artificial Intelligence" data-meta="AI 296 Graduate Seminar · UP Diliman, Quezon City · March 27, 2026" aria-label="Enlarge certificate: IntelliNext 2026 — AI 296 Graduate Seminar">
+                  <img src="images/certificates/intellinext-ai-seminar-2026.jpg" alt="Certificate of Participation for the AI 296 Graduate Seminar — IntelliNext 2026, presented to Francis Adrian Idul by UP Diliman on March 27, 2026" width="1163" height="807" decoding="async" draggable="false" />
+                </button>
+                <button type="button" class="carousel-slide" data-title="Secure by Design: UI and UX for Cybersecurity and IOT" data-meta="Ethel Programming Computer Programming Services · August 19, 2026" aria-label="Enlarge certificate: Secure by Design — UI and UX for Cybersecurity and IOT">
+                  <img src="images/certificates/secure-by-design-ui-ux-iot.jpg" alt="Certificate of Participation for Secure by Design: UI and UX for Cybersecurity and IOT webinar, presented to Francis Adrian Idul on August 19, 2026" width="1600" height="1131" loading="lazy" decoding="async" draggable="false" />
+                </button>
+                <button type="button" class="carousel-slide" data-title="Basic Java Programming" data-meta="Project Tuklas Teknolohiya · August 22, 2026" aria-label="Enlarge certificate: Basic Java Programming">
+                  <img src="images/certificates/basic-java-programming.jpg" alt="Certificate of Attendance for Basic Java Programming webinar by Project Tuklas Teknolohiya, presented to Francis Adrian Idul on August 22, 2026" width="1103" height="778" loading="lazy" decoding="async" draggable="false" />
+                </button>
+                <button type="button" class="carousel-slide" data-title="Python Programming" data-meta="Project Tuklas Teknolohiya · August 29, 2026" aria-label="Enlarge certificate: Python Programming">
+                  <img src="images/certificates/python-programming.jpg" alt="Certificate of Attendance for Python Programming webinar by Project Tuklas Teknolohiya, presented to Francis Adrian Idul on August 29, 2026" width="1107" height="782" loading="lazy" decoding="async" draggable="false" />
+                </button>
+                <button type="button" class="carousel-slide" data-title="Next Generation Web Development Tools and Technologies" data-meta="Ethel Programming Computer Programming Services · September 11, 2026" aria-label="Enlarge certificate: Next Generation Web Development Tools and Technologies">
+                  <img src="images/certificates/next-gen-web-development.jpg" alt="Certificate of Participation for Next Generation Web Development Tools and Technologies webinar, presented to Francis Adrian Idul on September 11, 2026" width="1600" height="1131" loading="lazy" decoding="async" draggable="false" />
+                </button>
+              </div>
+            </div>
+            <button type="button" class="carousel-btn prev" id="certPrev" aria-label="Previous certificate">‹</button>
+            <button type="button" class="carousel-btn next" id="certNext" aria-label="Next certificate">›</button>
+          </div>
+
+          <p class="carousel-caption" aria-live="polite">
+            <strong id="certCaptionTitle">IntelliNext 2026: From Principles to Progress in Artificial Intelligence</strong>
+            <span id="certCaptionMeta">AI 296 Graduate Seminar · UP Diliman, Quezon City · March 27, 2026</span>
+          </p>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="certDots"></div>
+            <span class="carousel-counter mono" id="certCounter">1 / 5</span>
+          </div>
+
+          <noscript>
+            <style>
+              .carousel-viewport { overflow: visible; border: none; background: none; }
+              .carousel-track { flex-direction: column; transform: none !important; }
+              .carousel-slide { aspect-ratio: auto; margin-bottom: 1rem; cursor: default; }
+              .carousel-slide img { height: auto; }
+              .carousel-btn, .carousel-controls, .carousel-caption { display: none; }
+            </style>
+          </noscript>
+        </div>
+
+        <dialog class="cert-lightbox" id="certLightbox" aria-labelledby="certLightboxTitle">
+          <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="Close enlarged certificate">×</button>
+          <img id="certLightboxImg" src="" alt="" />
+          <p class="cert-lightbox-caption">
+            <strong id="certLightboxTitle"></strong>
+            <span id="certLightboxMeta"></span>
+          </p>
+        </dialog>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- ======================================================================
          INTERACTIVE FILTERABLE SKILLS SECTION
          ====================================================================== -->
     <section id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag mono">03 // Capabilities</span>
+          <span class="section-tag mono">04 // Capabilities</span>
           <h2 class="section-title">Skills &amp; Tools</h2>
           <p class="section-subtitle">
             Filter through my multi-disciplinary toolkit spanning programming, 3D/digital art, IoT, and collaboration.
@@ -1123,7 +1378,7 @@
     <section id="showcase">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag mono">04 // Creative &amp; Dev Gallery</span>
+          <span class="section-tag mono">05 // Creative &amp; Dev Gallery</span>
           <h2 class="section-title">Work &amp; Art Placeholders</h2>
           <p class="section-subtitle">
             Dedicated blank frames ready for your Web/App builds, 3D Blender renders, Digital illustrations, and Game prototypes.
@@ -1214,7 +1469,7 @@
     <section id="contact">
       <div class="container">
         <div class="contact-box">
-          <span class="section-tag mono">05 // Connect</span>
+          <span class="section-tag mono">06 // Connect</span>
           <h2>Let’s Build Something Meaningful</h2>
           <p>
             Aspiring freelance developer and digital creator based in Damilag, Manolo Fortich, Bukidnon. Reach out for collaborations across web, mobile, 3D, or game projects.
@@ -1288,6 +1543,93 @@
           });
         });
       });
+
+      /* ----------------------------------------------------------------------
+         CERTIFICATES CAROUSEL & LIGHTBOX
+         ---------------------------------------------------------------------- */
+      const certCarousel = document.getElementById('certCarousel');
+      if (certCarousel) {
+        const certTrack = document.getElementById('certTrack');
+        const certSlides = Array.from(certCarousel.querySelectorAll('.carousel-slide'));
+        const certDotsWrap = document.getElementById('certDots');
+        const certCounter = document.getElementById('certCounter');
+        const certCaptionTitle = document.getElementById('certCaptionTitle');
+        const certCaptionMeta = document.getElementById('certCaptionMeta');
+        const certLightbox = document.getElementById('certLightbox');
+        const certLightboxImg = document.getElementById('certLightboxImg');
+        const certLightboxTitle = document.getElementById('certLightboxTitle');
+        const certLightboxMeta = document.getElementById('certLightboxMeta');
+        let certIndex = 0;
+        let certTouchStartX = null;
+
+        const certDots = certSlides.map((slide, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot';
+          dot.setAttribute('aria-label', `Go to certificate ${i + 1}: ${slide.dataset.title}`);
+          dot.addEventListener('click', () => goToCert(i));
+          certDotsWrap.appendChild(dot);
+          return dot;
+        });
+
+        function renderCert() {
+          certTrack.style.transform = `translateX(-${certIndex * 100}%)`;
+          certSlides.forEach((slide, i) => {
+            const isActive = i === certIndex;
+            slide.setAttribute('aria-hidden', String(!isActive));
+            slide.tabIndex = isActive ? 0 : -1;
+            certDots[i].classList.toggle('active', isActive);
+            if (isActive) certDots[i].setAttribute('aria-current', 'true');
+            else certDots[i].removeAttribute('aria-current');
+          });
+          certCounter.textContent = `${certIndex + 1} / ${certSlides.length}`;
+          certCaptionTitle.textContent = certSlides[certIndex].dataset.title;
+          certCaptionMeta.textContent = certSlides[certIndex].dataset.meta;
+        }
+
+        function goToCert(index) {
+          certIndex = (index + certSlides.length) % certSlides.length;
+          renderCert();
+        }
+
+        document.getElementById('certPrev').addEventListener('click', () => goToCert(certIndex - 1));
+        document.getElementById('certNext').addEventListener('click', () => goToCert(certIndex + 1));
+
+        certCarousel.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') { event.preventDefault(); goToCert(certIndex - 1); }
+          if (event.key === 'ArrowRight') { event.preventDefault(); goToCert(certIndex + 1); }
+        });
+
+        certCarousel.addEventListener('touchstart', (event) => {
+          certTouchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        certCarousel.addEventListener('touchend', (event) => {
+          if (certTouchStartX === null) return;
+          const deltaX = event.changedTouches[0].clientX - certTouchStartX;
+          if (Math.abs(deltaX) > 40) goToCert(deltaX < 0 ? certIndex + 1 : certIndex - 1);
+          certTouchStartX = null;
+        }, { passive: true });
+
+        certSlides.forEach((slide) => {
+          slide.addEventListener('click', () => {
+            const img = slide.querySelector('img');
+            certLightboxImg.src = img.src;
+            certLightboxImg.alt = img.alt;
+            certLightboxTitle.textContent = slide.dataset.title;
+            certLightboxMeta.textContent = slide.dataset.meta;
+            if (typeof certLightbox.showModal === 'function') certLightbox.showModal();
+            else certLightbox.setAttribute('open', '');
+          });
+        });
+
+        document.getElementById('certLightboxClose').addEventListener('click', () => certLightbox.close());
+        certLightbox.addEventListener('click', (event) => {
+          if (event.target === certLightbox) certLightbox.close();
+        });
+
+        renderCert();
+      }
 
       /* ----------------------------------------------------------------------
          4. MOBILE NAVIGATION & SCROLL-SPY ACTIVE LINK HIGHLIGHTING

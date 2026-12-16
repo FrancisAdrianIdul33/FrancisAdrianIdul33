@@ -10,8 +10,8 @@ collaborative projects.
 ## Portfolio
 
 **[francisadrianidul33.github.io/FrancisAdrianIdul33](https://francisadrianidul33.github.io/FrancisAdrianIdul33/)**
-— single-file portfolio (`index.html`): about, education, filterable skills,
-work showcase, and contact.
+— single-file portfolio (`index.html`): about, education, certificates
+carousel, filterable skills, work showcase, and contact.
 
 ## Skills
 
