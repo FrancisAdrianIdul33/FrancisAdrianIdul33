@@ -904,13 +904,32 @@
        ========================================================================== */
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: 1fr;
       gap: 1.5rem;
-      align-items: start;
     }
 
-    .project-meta {
-      margin-top: 1rem;
+    /* Horizontal rectangle cards: media left, title/description right */
+    .showcase-grid .image-slot-card {
+      display: flex;
+      flex-direction: row;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .showcase-grid .blank-canvas.project-aspect,
+    .showcase-grid .expo-preview {
+      flex: 0 0 42%;
+      aspect-ratio: auto;
+      min-height: 210px;
+    }
+
+    .showcase-grid .project-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 0;
     }
 
     .project-category {
@@ -1051,6 +1070,19 @@
     .demo-lightbox::backdrop { background-color: rgba(0, 0, 0, 0.88); }
 
     .expo-newtab { color: var(--accent-yellow); }
+
+    .expo-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .expo-links .btn-secondary {
+      padding: 0.55rem 1.05rem;
+      font-size: 0.85rem;
+    }
 
     .demo-lightbox-bar {
       display: flex;
@@ -1210,6 +1242,22 @@
       section {
         padding: 4rem 0;
       }
+
+      /* Showcase cards stack: media on top, text below */
+      .showcase-grid .image-slot-card {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .showcase-grid .blank-canvas.project-aspect,
+      .showcase-grid .expo-preview {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+      }
+
+      .showcase-grid .project-meta { margin-top: 0.25rem; }
     }
   </style>
 </head>
@@ -1543,22 +1591,15 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag mono">05 // Creative &amp; Dev Gallery</span>
-          <h2 class="section-title">Work &amp; Art Placeholders</h2>
+          <h2 class="section-title">Selected Work &amp; Projects</h2>
           <p class="section-subtitle">
-            Dedicated blank frames ready for your Web/App builds, 3D Blender renders, Digital illustrations, and Game prototypes.
+            A live Expo app demo, looping 3D environment renders, and dedicated frames for digital illustrations and game/IoT prototypes.
           </p>
         </div>
 
         <div class="showcase-grid">
           <!-- Slot 1: Web & App Development (AdlaWatt Expo app — live HTML demo) -->
           <article class="image-slot-card">
-            <div class="expo-card-head">
-              <span class="expo-logo-badge"><img src="images/adlawatt-logo.png" alt="AdlaWatt logo" width="342" height="160" /></span>
-              <div>
-                <span class="project-category mono">Web &amp; App Development • Expo</span>
-                <h3 class="project-title">AdlaWatt — Expo App Prototype</h3>
-              </div>
-            </div>
             <div class="expo-preview" id="expoPreview">
               <iframe class="expo-preview-frame" id="expoPreviewFrame" src="demo/adlawatt-prototype.html" title="AdlaWatt interactive prototype preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
               <div class="expo-static" aria-hidden="true">
@@ -1571,7 +1612,18 @@
               </button>
             </div>
             <div class="project-meta">
-              <p class="project-desc">Interactive prototype of our Expo solar-monitoring app — live battery &amp; solar telemetry, appliance load management, overload alerts, and CSV/PDF exports. <a class="expo-newtab" href="demo/adlawatt-prototype.html" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></p>
+              <div class="expo-card-head">
+                <span class="expo-logo-badge"><img src="images/adlawatt-logo.png" alt="AdlaWatt logo" width="342" height="160" /></span>
+                <div>
+                  <span class="project-category mono">Web &amp; App Development • Expo</span>
+                  <h3 class="project-title">AdlaWatt — Expo App Prototype</h3>
+                </div>
+              </div>
+              <p class="project-desc">Transportable off-grid solar power &amp; backup system with ESP32 IoT monitoring and our Expo app for real-time battery, solar, and load guidance — interactive prototype with live telemetry, appliance loads, overload alerts, and CSV/PDF exports.</p>
+              <div class="expo-links">
+                <a class="btn-secondary" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+                <a class="expo-newtab" href="demo/adlawatt-prototype.html" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+              </div>
             </div>
           </article>
 
