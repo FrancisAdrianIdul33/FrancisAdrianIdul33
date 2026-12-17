@@ -831,7 +831,7 @@
        ========================================================================== */
     .carousel {
       position: relative;
-      max-width: 900px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -853,11 +853,10 @@
 
     .carousel-slide {
       flex: 0 0 100%;
-      aspect-ratio: 1414 / 1000;
+      height: clamp(240px, 40vw, 420px);
       padding: 0;
       border: none;
       background: none;
-      cursor: zoom-in;
       line-height: 0;
     }
 
@@ -950,55 +949,6 @@
       font-size: 0.85rem;
     }
 
-    /* Certificate lightbox */
-    .cert-lightbox {
-      width: min(1100px, 94vw);
-      max-height: 92vh;
-      padding: 1rem;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--green-border);
-      background-color: var(--bg-card);
-      color: var(--text-main);
-    }
-
-    .cert-lightbox::backdrop {
-      background-color: rgba(0, 0, 0, 0.88);
-    }
-
-    .cert-lightbox img {
-      display: block;
-      width: 100%;
-      max-height: 76vh;
-      object-fit: contain;
-      border-radius: var(--radius-md);
-    }
-
-    .cert-lightbox-close {
-      position: absolute;
-      top: 0.6rem;
-      right: 0.75rem;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--green-border);
-      background-color: var(--accent-yellow);
-      color: #0B0D0C;
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .cert-lightbox-caption {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      text-align: center;
-      margin-top: 0.85rem;
-    }
-
-    .cert-lightbox-caption span { color: var(--text-muted); }
 
     @media (max-width: 680px) {
       .carousel-btn {
@@ -1499,21 +1449,21 @@
           <div class="carousel-stage">
             <div class="carousel-viewport">
               <div class="carousel-track" id="certTrack">
-                <button type="button" class="carousel-slide" data-title="IntelliNext 2026: From Principles to Progress in Artificial Intelligence" data-meta="AI 296 Graduate Seminar · UP Diliman, Quezon City · March 27, 2026" aria-label="Enlarge certificate: IntelliNext 2026 — AI 296 Graduate Seminar">
+                <div class="carousel-slide" data-title="IntelliNext 2026: From Principles to Progress in Artificial Intelligence" data-meta="AI 296 Graduate Seminar · UP Diliman, Quezon City · March 27, 2026">
                   <img src="images/certificates/intellinext-ai-seminar-2026.jpg" alt="Certificate of Participation for the AI 296 Graduate Seminar — IntelliNext 2026, presented to Francis Adrian Idul by UP Diliman on March 27, 2026" width="1163" height="807" decoding="async" draggable="false" />
-                </button>
-                <button type="button" class="carousel-slide" data-title="Secure by Design: UI and UX for Cybersecurity and IOT" data-meta="Ethel Programming Computer Programming Services · August 19, 2026" aria-label="Enlarge certificate: Secure by Design — UI and UX for Cybersecurity and IOT">
+                </div>
+                <div class="carousel-slide" data-title="Secure by Design: UI and UX for Cybersecurity and IOT" data-meta="Ethel Programming Computer Programming Services · August 19, 2026">
                   <img src="images/certificates/secure-by-design-ui-ux-iot.jpg" alt="Certificate of Participation for Secure by Design: UI and UX for Cybersecurity and IOT webinar, presented to Francis Adrian Idul on August 19, 2026" width="1600" height="1131" loading="lazy" decoding="async" draggable="false" />
-                </button>
-                <button type="button" class="carousel-slide" data-title="Basic Java Programming" data-meta="Project Tuklas Teknolohiya · August 22, 2026" aria-label="Enlarge certificate: Basic Java Programming">
+                </div>
+                <div class="carousel-slide" data-title="Basic Java Programming" data-meta="Project Tuklas Teknolohiya · August 22, 2026">
                   <img src="images/certificates/basic-java-programming.jpg" alt="Certificate of Attendance for Basic Java Programming webinar by Project Tuklas Teknolohiya, presented to Francis Adrian Idul on August 22, 2026" width="1043" height="738" loading="lazy" decoding="async" draggable="false" />
-                </button>
-                <button type="button" class="carousel-slide" data-title="Python Programming" data-meta="Project Tuklas Teknolohiya · August 29, 2026" aria-label="Enlarge certificate: Python Programming">
+                </div>
+                <div class="carousel-slide" data-title="Python Programming" data-meta="Project Tuklas Teknolohiya · August 29, 2026">
                   <img src="images/certificates/python-programming.jpg" alt="Certificate of Attendance for Python Programming webinar by Project Tuklas Teknolohiya, presented to Francis Adrian Idul on August 29, 2026" width="1107" height="782" loading="lazy" decoding="async" draggable="false" />
-                </button>
-                <button type="button" class="carousel-slide" data-title="Next Generation Web Development Tools and Technologies" data-meta="Ethel Programming Computer Programming Services · September 11, 2026" aria-label="Enlarge certificate: Next Generation Web Development Tools and Technologies">
+                </div>
+                <div class="carousel-slide" data-title="Next Generation Web Development Tools and Technologies" data-meta="Ethel Programming Computer Programming Services · September 11, 2026">
                   <img src="images/certificates/next-gen-web-development.jpg" alt="Certificate of Participation for Next Generation Web Development Tools and Technologies webinar, presented to Francis Adrian Idul on September 11, 2026" width="1600" height="1131" loading="lazy" decoding="async" draggable="false" />
-                </button>
+                </div>
               </div>
             </div>
             <button type="button" class="carousel-btn prev" id="certPrev" aria-label="Previous certificate">‹</button>
@@ -1534,21 +1484,12 @@
             <style>
               .carousel-viewport { overflow: visible; border: none; background: none; }
               .carousel-track { flex-direction: column; transform: none !important; }
-              .carousel-slide { aspect-ratio: auto; margin-bottom: 1rem; cursor: default; }
+              .carousel-slide { height: auto; margin-bottom: 1rem; }
               .carousel-slide img { height: auto; }
               .carousel-btn, .carousel-controls, .carousel-caption { display: none; }
             </style>
           </noscript>
         </div>
-
-        <dialog class="cert-lightbox" id="certLightbox" aria-labelledby="certLightboxTitle">
-          <button type="button" class="cert-lightbox-close" id="certLightboxClose" aria-label="Close enlarged certificate">×</button>
-          <img id="certLightboxImg" src="" alt="" />
-          <p class="cert-lightbox-caption">
-            <strong id="certLightboxTitle"></strong>
-            <span id="certLightboxMeta"></span>
-          </p>
-        </dialog>
       </div>
     </section>
 
@@ -2075,10 +2016,6 @@
         const certCounter = document.getElementById('certCounter');
         const certCaptionTitle = document.getElementById('certCaptionTitle');
         const certCaptionMeta = document.getElementById('certCaptionMeta');
-        const certLightbox = document.getElementById('certLightbox');
-        const certLightboxImg = document.getElementById('certLightboxImg');
-        const certLightboxTitle = document.getElementById('certLightboxTitle');
-        const certLightboxMeta = document.getElementById('certLightboxMeta');
         let certIndex = 0;
         let certTouchStartX = null;
 
@@ -2131,22 +2068,6 @@
           certTouchStartX = null;
         }, { passive: true });
 
-        certSlides.forEach((slide) => {
-          slide.addEventListener('click', () => {
-            const img = slide.querySelector('img');
-            certLightboxImg.src = img.src;
-            certLightboxImg.alt = img.alt;
-            certLightboxTitle.textContent = slide.dataset.title;
-            certLightboxMeta.textContent = slide.dataset.meta;
-            if (typeof certLightbox.showModal === 'function') certLightbox.showModal();
-            else certLightbox.setAttribute('open', '');
-          });
-        });
-
-        document.getElementById('certLightboxClose').addEventListener('click', () => certLightbox.close());
-        certLightbox.addEventListener('click', (event) => {
-          if (event.target === certLightbox) certLightbox.close();
-        });
 
         renderCert();
       }
