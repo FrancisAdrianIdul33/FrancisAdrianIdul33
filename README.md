@@ -1,6 +1,6 @@
 # Francis Adrian Idul
 
-**BSIT Student · Web & App Developer · 3D Artist · Digital Artist · Game Developer**
+**BSIT Student · Web & App Developer · 3D Artist · Digital Artist**
 
 Based in Damilag, Manolo Fortich, Bukidnon, Philippines. Student at
 **Northern Bukidnon State College**, building across software development,
