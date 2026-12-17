@@ -1049,8 +1049,6 @@
 
     .expo-splash-badge img { height: 64px; }
 
-    .expo-newtab { color: var(--accent-yellow); }
-
     .expo-links {
       display: flex;
       align-items: center;
@@ -1569,7 +1567,6 @@
               <p class="project-desc">Transportable off-grid solar power &amp; backup system with ESP32 IoT monitoring and our Expo app for real-time battery, solar, and load guidance — interactive prototype with live telemetry, appliance loads, overload alerts, and CSV/PDF exports.</p>
               <div class="expo-links">
                 <a class="btn-secondary" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
-                <a class="expo-newtab" href="demo/adlawatt-prototype.html" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
               </div>
             </div>
           </article>
@@ -1589,21 +1586,18 @@
             </div>
           </article>
 
-          <!-- Slot 3: Digital Art -->
+          <!-- Slot 3: Digital Art (looping timelapse videos, title bars cropped out) -->
           <article class="image-slot-card">
-            <div class="blank-canvas project-aspect" id="slot-work-3">
-              <!-- TODO: Add this project's image here; add class "has-image" to the .blank-canvas div. -->
-              <!-- <img src="images/digital-project.jpg" alt="Digital Art Preview" class="user-uploaded-img" /> -->
-              <div class="placeholder-overlay">
-                <div class="placeholder-icon">＋</div>
-                <div class="placeholder-label">Digital Artwork Slot</div>
-                <div class="placeholder-dims mono">16:10 Blank Frame</div>
-              </div>
+            <div class="blank-canvas project-aspect has-video" id="slot-work-3">
+              <video id="vectorArtVideo" class="showcase-video" muted loop playsinline preload="metadata" poster="videos/vector-art-poster.jpg" aria-label="Looping vector and digital fan-art timelapse videos. Click to play or pause.">
+                <source src="videos/vector-tengumaru.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
             </div>
             <div class="project-meta">
               <span class="project-category mono">Digital Artist • Inkscape &amp; Figma</span>
               <h3 class="project-title">Vector &amp; Digital Illustration</h3>
-              <p class="project-desc">Placeholder for your vector illustrations, UI concepts, and digital paintings.</p>
+              <p class="project-desc">Timelapse of vector &amp; digital fan-art illustrations — looping showcase, click to play or pause.</p>
             </div>
           </article>
 
@@ -1912,6 +1906,59 @@
         document.addEventListener('visibilitychange', syncPlayback);
         reduceMotion.addEventListener?.('change', (event) => {
           if (event.matches) { wantPlay = false; syncPlayback(); }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         VECTOR ART VIDEO PLAYLIST (sequential loop, pause offscreen)
+         ---------------------------------------------------------------------- */
+      const vectorVideo = document.getElementById('vectorArtVideo');
+      if (vectorVideo) {
+        const vectorPlaylist = [
+          'videos/vector-tengumaru.mp4',
+          'videos/vector-mutya-section-e.mp4',
+          'videos/vector-bad-genius.mp4',
+          'videos/vector-encantadia-sanggre.mp4',
+          'videos/vector-noelle-silva.mp4'
+        ];
+        let vectorIndex = 0;
+        let vectorInView = false;
+        const vectorMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let vectorWantPlay = !vectorMotion.matches;
+
+        // JS manages the playlist; the markup loop attribute is the no-JS fallback.
+        vectorVideo.loop = false;
+
+        function syncVectorPlayback() {
+          if (vectorWantPlay && vectorInView && !document.hidden) {
+            vectorVideo.play().catch(() => {});
+          } else {
+            vectorVideo.pause();
+          }
+        }
+
+        vectorVideo.addEventListener('ended', () => {
+          vectorIndex = (vectorIndex + 1) % vectorPlaylist.length;
+          vectorVideo.src = vectorPlaylist[vectorIndex];
+          vectorVideo.poster = vectorIndex === 0 ? 'videos/vector-art-poster.jpg' : '';
+          vectorVideo.load();
+          syncVectorPlayback();
+        });
+
+        vectorVideo.addEventListener('click', () => {
+          vectorWantPlay = !vectorWantPlay;
+          syncVectorPlayback();
+        });
+
+        const vectorObserver = new IntersectionObserver((entries) => {
+          vectorInView = entries[0].isIntersecting;
+          syncVectorPlayback();
+        }, { threshold: 0.2 });
+        vectorObserver.observe(vectorVideo);
+
+        document.addEventListener('visibilitychange', syncVectorPlayback);
+        vectorMotion.addEventListener?.('change', (event) => {
+          if (event.matches) { vectorWantPlay = false; syncVectorPlayback(); }
         });
       }
 
