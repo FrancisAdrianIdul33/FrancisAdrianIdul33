@@ -657,7 +657,7 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1fr;
       gap: 1.25rem;
     }
 
@@ -693,28 +693,137 @@
       font-size: 1.1rem;
     }
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
+    /* Skill tiles (logo + pill + mastery bar + description) */
+    .skill-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
     }
 
-    .skill-chip {
+    .skill-tile {
+      background: rgba(11, 13, 12, 0.35);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition);
+      min-width: 0;
+    }
+
+    .skill-tile:hover {
+      border-color: rgba(250, 204, 21, 0.45);
+      transform: translateY(-3px);
+      background: rgba(20, 32, 26, 0.7);
+    }
+
+    .skill-logo-wrap {
+      width: 100%;
+      height: 96px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      padding: 0.75rem;
+      overflow: hidden;
+    }
+
+    .skill-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+    }
+
+    .skill-logo-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      letter-spacing: 0.02em;
+    }
+
+    .skill-logo-wrap.fallback .skill-logo { display: none; }
+    .skill-logo-wrap.fallback .skill-logo-fallback { display: inline-flex; }
+
+    .skill-name-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
       background-color: var(--green-dark);
       border: 1px solid var(--green-border);
-      color: #D1FAE5;
+      color: #ECFDF5;
       font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.4rem 0.78rem;
-      border-radius: 8px;
-      transition: var(--transition);
-      cursor: default;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      max-width: 100%;
     }
 
-    .skill-chip:hover {
-      border-color: var(--accent-yellow);
-      color: var(--accent-yellow);
-      transform: translateY(-2px);
+    .skill-mastery {
+      width: 100%;
+      margin-bottom: 0.7rem;
+    }
+
+    .skill-mastery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .skill-mastery-head .label {
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .skill-mastery-head .value {
+      color: #FDE68A;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16A34A, var(--accent-yellow));
+      border-radius: 999px;
+      transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-desc {
+      font-size: 0.76rem;
+      color: #A7C0B2;
+      line-height: 1.55;
+      margin: 0;
     }
 
     /* ==========================================================================
@@ -1472,55 +1581,275 @@
           <!-- Programming & Web/Mobile -->
           <div class="skill-group-card" data-category="dev">
             <h3 class="skill-group-title">
-              <span class="icon">⌘</span> Programming &amp; Frameworks
+              <span class="icon">&lt;/&gt;</span> Programming &amp; Frameworks
             </h3>
-            <div class="skill-tags">
-              <span class="skill-chip">JavaScript</span>
-              <span class="skill-chip">TypeScript</span>
-              <span class="skill-chip">React</span>
-              <span class="skill-chip">Expo Framework</span>
-              <span class="skill-chip">HTML</span>
-              <span class="skill-chip">PHP</span>
-              <span class="skill-chip">Java</span>
-              <span class="skill-chip">C++</span>
+            <div class="skill-tiles">
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">JS</span>
+                </div>
+                <span class="skill-name-pill">JavaScript</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">65%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="65"></div></div>
+                </div>
+                <p class="skill-desc">Web interactivity, logic, and dynamic UI behavior.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">TS</span>
+                </div>
+                <span class="skill-name-pill">TypeScript</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">55%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="55"></div></div>
+                </div>
+                <p class="skill-desc">Typed JavaScript for safer, clearer app development.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Re</span>
+                </div>
+                <span class="skill-name-pill">React</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">60%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="60"></div></div>
+                </div>
+                <p class="skill-desc">Component-based interfaces for modern web apps.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.simpleicons.org/expo/FFFFFF" alt="Expo logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Ex</span>
+                </div>
+                <span class="skill-name-pill">Expo Framework</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">58%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="58"></div></div>
+                </div>
+                <p class="skill-desc">Cross-platform mobile app development with React Native.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">H5</span>
+                </div>
+                <span class="skill-name-pill">HTML</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">75%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="75"></div></div>
+                </div>
+                <p class="skill-desc">Semantic page structure and accessible web content.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">PHP</span>
+                </div>
+                <span class="skill-name-pill">PHP</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">45%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="45"></div></div>
+                </div>
+                <p class="skill-desc">Server-side scripting for web back-end basics.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Jv</span>
+                </div>
+                <span class="skill-name-pill">Java</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">50%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="50"></div></div>
+                </div>
+                <p class="skill-desc">Object-oriented programming and application fundamentals.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++ logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">C++</span>
+                </div>
+                <span class="skill-name-pill">C++</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">45%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="45"></div></div>
+                </div>
+                <p class="skill-desc">Core programming logic and performance-oriented basics.</p>
+              </article>
             </div>
           </div>
 
           <!-- IoT & Hardware -->
           <div class="skill-group-card" data-category="iot">
             <h3 class="skill-group-title">
-              <span class="icon">⚡</span> IoT &amp; Hardware
+              <span class="icon">&#9881;</span> IoT &amp; Hardware
             </h3>
-            <div class="skill-tags">
-              <span class="skill-chip">ESP32</span>
-              <span class="skill-chip">Supabase</span>
-              <span class="skill-chip">Hardware Sensors</span>
+            <div class="skill-tiles">
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.simpleicons.org/espressif/E7352C" alt="ESP32 / Espressif logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">ESP</span>
+                </div>
+                <span class="skill-name-pill">ESP32</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">50%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="50"></div></div>
+                </div>
+                <p class="skill-desc">Microcontroller projects for IoT sensing and control.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="Supabase logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Sb</span>
+                </div>
+                <span class="skill-name-pill">Supabase</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">55%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="55"></div></div>
+                </div>
+                <p class="skill-desc">Backend data, auth, and realtime for connected apps.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap fallback">
+                  <span class="skill-logo-fallback" aria-hidden="true">HS</span>
+                </div>
+                <span class="skill-name-pill">Hardware Sensors</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">50%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="50"></div></div>
+                </div>
+                <p class="skill-desc">Integrating sensors for real-world data capture.</p>
+              </article>
             </div>
           </div>
 
           <!-- 3D & Graphics Tools -->
           <div class="skill-group-card" data-category="art">
             <h3 class="skill-group-title">
-              <span class="icon">❖</span> 3D, Design &amp; Dev Tools
+              <span class="icon">&#9670;</span> 3D, Design &amp; Dev Tools
             </h3>
-            <div class="skill-tags">
-              <span class="skill-chip">Blender</span>
-              <span class="skill-chip">AutoCAD</span>
-              <span class="skill-chip">Figma</span>
-              <span class="skill-chip">Inkscape</span>
-              <span class="skill-chip">Git</span>
+            <div class="skill-tiles">
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" alt="Blender logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Bl</span>
+                </div>
+                <span class="skill-name-pill">Blender</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">60%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="60"></div></div>
+                </div>
+                <p class="skill-desc">3D modeling, scenes, and environment visualization.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.simpleicons.org/autocad/E51050" alt="AutoCAD logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">CAD</span>
+                </div>
+                <span class="skill-name-pill">AutoCAD</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">45%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="45"></div></div>
+                </div>
+                <p class="skill-desc">Technical drafting and precise 2D/3D drawings.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Fg</span>
+                </div>
+                <span class="skill-name-pill">Figma</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">55%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="55"></div></div>
+                </div>
+                <p class="skill-desc">UI layout, prototyping, and interface design.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/inkscape/inkscape-original.svg" alt="Inkscape logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Ik</span>
+                </div>
+                <span class="skill-name-pill">Inkscape</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">60%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="60"></div></div>
+                </div>
+                <p class="skill-desc">Vector illustration and scalable graphic assets.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap">
+                  <img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git logo" loading="lazy" onerror="this.parentElement.classList.add('fallback')">
+                  <span class="skill-logo-fallback" aria-hidden="true">Git</span>
+                </div>
+                <span class="skill-name-pill">Git</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">65%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="65"></div></div>
+                </div>
+                <p class="skill-desc">Version control for tracking and collaborating on code.</p>
+              </article>
             </div>
           </div>
 
           <!-- Soft Skills -->
           <div class="skill-group-card" data-category="soft">
             <h3 class="skill-group-title">
-              <span class="icon">✦</span> Soft Skills
+              <span class="icon">&#10022;</span> Soft Skills
             </h3>
-            <div class="skill-tags">
-              <span class="skill-chip">Teamwork</span>
-              <span class="skill-chip">Observation</span>
-              <span class="skill-chip">Active Membership</span>
+            <div class="skill-tiles">
+              <article class="skill-tile">
+                <div class="skill-logo-wrap fallback">
+                  <span class="skill-logo-fallback" aria-hidden="true">TW</span>
+                </div>
+                <span class="skill-name-pill">Teamwork</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">80%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="80"></div></div>
+                </div>
+                <p class="skill-desc">Collaborating clearly and supporting group goals.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap fallback">
+                  <span class="skill-logo-fallback" aria-hidden="true">OB</span>
+                </div>
+                <span class="skill-name-pill">Observation</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">85%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="85"></div></div>
+                </div>
+                <p class="skill-desc">Noticing details, patterns, and issues early.</p>
+              </article>
+
+              <article class="skill-tile">
+                <div class="skill-logo-wrap fallback">
+                  <span class="skill-logo-fallback" aria-hidden="true">AM</span>
+                </div>
+                <span class="skill-name-pill">Active Membership</span>
+                <div class="skill-mastery">
+                  <div class="skill-mastery-head"><span class="label">Mastery</span><span class="value">80%</span></div>
+                  <div class="skill-bar" aria-hidden="true"><div class="skill-bar-fill" data-mastery="80"></div></div>
+                </div>
+                <p class="skill-desc">Showing up, participating, and contributing consistently.</p>
+              </article>
             </div>
           </div>
         </div>
@@ -1683,8 +2012,57 @@
               card.classList.add('hidden');
             }
           });
+          // Re-trigger bar animation for newly shown cards.
+          revealSkillBars();
         });
       });
+
+      /* ----------------------------------------------------------------------
+         SKILL MASTERY BARS (animate on scroll, respect reduced motion)
+         ---------------------------------------------------------------------- */
+      const skillBars = Array.from(document.querySelectorAll('.skill-bar-fill[data-mastery]'));
+      const reduceSkillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function revealSkillBars() {
+        skillBars.forEach((bar) => {
+          if (bar.dataset.filled === 'true') return;
+          const tile = bar.closest('.skill-tile');
+          const card = bar.closest('.skill-group-card');
+          if (!tile || (card && card.classList.contains('hidden'))) return;
+          const rect = tile.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight - 40 && rect.bottom > 0;
+          if (inView) {
+            bar.style.width = bar.getAttribute('data-mastery') + '%';
+            bar.dataset.filled = 'true';
+          }
+        });
+      }
+
+      if (reduceSkillMotion.matches) {
+        skillBars.forEach((bar) => { bar.style.transition = 'none'; bar.style.width = bar.getAttribute('data-mastery') + '%'; bar.dataset.filled = 'true'; });
+      } else {
+        // Fill bars already in view, and observe the rest.
+        revealSkillBars();
+        const skillBarObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const tile = entry.target;
+            const card = tile.closest('.skill-group-card');
+            if (card && card.classList.contains('hidden')) return;
+            tile.querySelectorAll('.skill-bar-fill[data-mastery]').forEach((bar) => {
+              if (bar.dataset.filled === 'true') return;
+              bar.style.width = bar.getAttribute('data-mastery') + '%';
+              bar.dataset.filled = 'true';
+            });
+            skillBarObserver.unobserve(tile);
+          });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('.skill-tile').forEach((tile) => {
+          const bar = tile.querySelector('.skill-bar-fill[data-mastery]');
+          if (bar && bar.dataset.filled !== 'true') skillBarObserver.observe(tile);
+        });
+        window.addEventListener('scroll', revealSkillBars, { passive: true });
+      }
 
       /* ----------------------------------------------------------------------
          CERTIFICATES CAROUSEL & LIGHTBOX
