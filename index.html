@@ -1137,7 +1137,8 @@
     }
 
     .showcase-grid .blank-canvas.project-aspect,
-    .showcase-grid .expo-preview {
+    .showcase-grid .expo-preview,
+    .showcase-grid .project-shot-frame {
       flex: 0 0 42%;
       aspect-ratio: auto;
       min-height: 210px;
@@ -1227,6 +1228,92 @@
     .project-placeholder-note {
       font-size: 0.78rem;
       color: var(--text-dim);
+    }
+
+    /* Project screenshot carousel */
+    .project-shot-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--green-border);
+      background: #0f1412;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      min-height: 210px;
+    }
+    .project-shot-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .project-shot-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .project-shot-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .project-shot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #0f1412;
+    }
+    .project-shot-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--green-border);
+      background: rgba(11, 13, 12, 0.72);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: var(--transition);
+    }
+    .project-shot-btn:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+      background: rgba(11, 13, 12, 0.9);
+    }
+    .project-shot-btn.prev { left: 0.75rem; }
+    .project-shot-btn.next { right: 0.75rem; }
+    .project-shot-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 0.75rem;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+    .project-shot-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 244, 246, 0.55);
+      background: rgba(243, 244, 246, 0.25);
+      padding: 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .project-shot-dot.active,
+    .project-shot-dot:hover {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      transform: scale(1.1);
     }
 
     /* AdlaWatt Expo app card: live prototype preview + lightbox */
@@ -2131,7 +2218,35 @@
             </div>
           </article>
 
-          <!-- Slot 2: 3D Art -->
+          <!-- Slot 2: Web Development Project (Anonymous Student Feedback System) -->
+          <article class="image-slot-card">
+            <div class="project-shot-frame" id="anonFeedbackCarousel">
+              <button type="button" class="project-shot-btn prev" id="anonPrev" aria-label="Previous screenshot">&#8249;</button>
+              <div class="project-shot-viewport">
+                <div class="project-shot-slide active">
+                  <img src="images/projects/anonymous-feedback-1.png" alt="Anonymous Student Feedback System screenshot 1" class="project-shot-img" loading="lazy" />
+                </div>
+                <div class="project-shot-slide">
+                  <img src="images/projects/anonymous-feedback-2.png" alt="Anonymous Student Feedback System screenshot 2" class="project-shot-img" loading="lazy" />
+                </div>
+              </div>
+              <button type="button" class="project-shot-btn next" id="anonNext" aria-label="Next screenshot">&#8250;</button>
+              <div class="project-shot-dots" aria-label="Screenshot position">
+                <button type="button" class="project-shot-dot active" data-slide="0" aria-label="Show screenshot 1" aria-pressed="true"></button>
+                <button type="button" class="project-shot-dot" data-slide="1" aria-label="Show screenshot 2" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="project-category mono">Web Development &middot; PHP &amp; MySQL</span>
+              <h3 class="project-title">Anonymous Student Feedback System</h3>
+              <p class="project-desc">Web-based anonymous feedback system for Northern Bukidnon State College (NBSC). Students can submit encrypted feedback anonymously, while managers access feedback through an admin-controlled review workflow.</p>
+              <div class="project-links">
+                <a class="btn-secondary" href="https://github.com/NBSC-Anonymous-Student-Feedback-System/Anonymous_Student_Feedback_System" target="_blank" rel="noopener noreferrer">github <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slot 3: 3D Art -->
           <article class="image-slot-card">
             <div class="blank-canvas project-aspect has-video" id="slot-work-2">
               <video id="showcase3dVideo" class="showcase-video" muted loop playsinline preload="metadata" poster="videos/3d-environment-poster.jpg" aria-label="Looping 3D environment animation showcase. Click to play or pause.">
@@ -2146,7 +2261,7 @@
             </div>
           </article>
 
-          <!-- Slot 3: Digital Art (looping timelapse videos, title bars cropped out) -->
+          <!-- Slot 4: Digital Art (looping timelapse videos, title bars cropped out) -->
           <article class="image-slot-card">
             <div class="blank-canvas project-aspect has-video" id="slot-work-3">
               <video id="vectorArtVideo" class="showcase-video" muted loop playsinline preload="metadata" poster="videos/vector-art-poster.jpg" aria-label="Looping vector and digital fan-art timelapse videos. Click to play or pause.">
@@ -2161,29 +2276,6 @@
             </div>
           </article>
 
-          <!-- Slot 4: Web Development Project (no UI screenshot) -->
-          <article class="image-slot-card">
-            <div class="blank-canvas project-aspect project-placeholder" id="slot-work-4">
-              <div class="project-placeholder-inner">
-                <div class="project-placeholder-icon" aria-hidden="true">
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" focusable="false">
-                    <path d="M8 9 5 12l3 3M16 9l3 3-3 3M13 8l-2 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <p class="project-placeholder-kicker mono">Web Application</p>
-                <p class="project-placeholder-title">Anonymous Student Feedback System</p>
-                <p class="project-placeholder-note">No UI screenshot available</p>
-              </div>
-            </div>
-            <div class="project-meta">
-              <span class="project-category mono">Web Development &middot; PHP &amp; MySQL</span>
-              <h3 class="project-title">Anonymous Student Feedback System</h3>
-              <p class="project-desc">Web-based anonymous feedback system for Northern Bukidnon State College (NBSC). Students can submit encrypted feedback anonymously, while managers access feedback through an admin-controlled review workflow.</p>
-              <div class="project-links">
-                <a class="btn-secondary" href="https://github.com/NBSC-Anonymous-Student-Feedback-System/Anonymous_Student_Feedback_System" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -2464,6 +2556,32 @@
 
         showToast('Portfolio summary copied to clipboard!');
       });
+
+      /* ----------------------------------------------------------------------
+         ANONYMOUS FEEDBACK SCREENSHOT CAROUSEL
+         ---------------------------------------------------------------------- */
+      const anonCarousel = document.getElementById('anonFeedbackCarousel');
+      if (anonCarousel) {
+        const anonSlides = Array.from(anonCarousel.querySelectorAll('.project-shot-slide'));
+        const anonDots = Array.from(anonCarousel.querySelectorAll('.project-shot-dot'));
+        const anonPrev = document.getElementById('anonPrev');
+        const anonNext = document.getElementById('anonNext');
+        let anonIndex = 0;
+
+        const showAnonSlide = (index) => {
+          anonIndex = (index + anonSlides.length) % anonSlides.length;
+          anonSlides.forEach((slide, i) => slide.classList.toggle('active', i === anonIndex));
+          anonDots.forEach((dot, i) => {
+            const active = i === anonIndex;
+            dot.classList.toggle('active', active);
+            dot.setAttribute('aria-pressed', String(active));
+          });
+        };
+
+        anonPrev?.addEventListener('click', () => showAnonSlide(anonIndex - 1));
+        anonNext?.addEventListener('click', () => showAnonSlide(anonIndex + 1));
+        anonDots.forEach((dot, i) => dot.addEventListener('click', () => showAnonSlide(i)));
+      }
 
       /* ----------------------------------------------------------------------
          SHOWCASE 3D VIDEO PLAYLIST (sequential loop, pause offscreen)
