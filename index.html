@@ -358,6 +358,159 @@
       transform: translateY(-2px);
     }
 
+    /* Ghost / tertiary button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--green-border);
+      background-color: rgba(20, 83, 45, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Hero aesthetic refinements */
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      color: var(--text-green-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+    .hero-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 0.98;
+      gap: 0.08em;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+    .hero-name-main {
+      font-size: clamp(2.2rem, 5.2vw, 4rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .hero-name-accent {
+      font-size: clamp(2.4rem, 5.8vw, 4.5rem);
+      font-weight: 800;
+      color: var(--accent-yellow);
+      -webkit-text-fill-color: var(--accent-yellow);
+      text-shadow: 0 0 40px rgba(250, 204, 21, 0.12);
+    }
+    .hero-name-dot {
+      color: var(--text-main);
+      -webkit-text-fill-color: var(--text-main);
+    }
+    .hero-name-rule {
+      width: min(220px, 60%);
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--green-bright), transparent);
+      margin: 0.2rem 0 1.6rem;
+    }
+
+    /* Highlighted Download CV button */
+    .btn-cv {
+      position: relative;
+      padding: 0.95rem 1.6rem;
+      box-shadow: 0 6px 28px rgba(250, 204, 21, 0.28), 0 0 0 1px rgba(250, 204, 21, 0.25);
+      letter-spacing: 0.01em;
+    }
+    .btn-cv:hover {
+      box-shadow: 0 10px 34px rgba(250, 204, 21, 0.36), 0 0 0 1px rgba(250, 204, 21, 0.35);
+    }
+    .btn-icon {
+      flex-shrink: 0;
+    }
+    .btn-cv-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      background: rgba(11, 13, 12, 0.18);
+      border: 1px solid rgba(11, 13, 12, 0.22);
+      line-height: 1;
+      margin-left: 0.15rem;
+    }
+    .hero-meta {
+      margin-top: 0.9rem;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.15);
+      flex-shrink: 0;
+    }
+
+    /* Portrait card meta */
+    .hero-portrait-card {
+      padding: 0.85rem;
+      background: linear-gradient(180deg, #171C1A 0%, var(--bg-card) 100%);
+    }
+    .hero-portrait-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      padding: 0.2rem 0.2rem 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .hero-portrait-location,
+    .hero-portrait-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .hero-portrait-location svg {
+      color: var(--accent-yellow);
+      flex-shrink: 0;
+    }
+    .hero-portrait-availability {
+      color: #BBF7D0;
+      font-weight: 500;
+    }
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.12);
+      flex-shrink: 0;
+    }
+
     /* ==========================================================================
        INTENTIONAL BLANK IMAGE PLACEHOLDER SYSTEM
        ========================================================================== */
@@ -1162,9 +1315,48 @@
     footer {
       border-top: 1px solid var(--green-border);
       padding: 2rem 0;
-      text-align: center;
       color: var(--text-dim);
       font-size: 0.85rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+    }
+    .footer-copy {
+      margin: 0;
+    }
+    .footer-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      font-size: 0.84rem;
+    }
+    .footer-credential {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--transition);
+    }
+    .footer-credential:hover {
+      color: var(--accent-yellow);
+    }
+    .footer-credential-label {
+      color: var(--text-green-soft);
+      font-weight: 600;
+    }
+    .footer-separator {
+      color: var(--green-border);
+    }
+    @media (max-width: 680px) {
+      .footer-separator { display: none; }
+      .footer-credentials { flex-direction: column; gap: 0.4rem; }
     }
 
 
@@ -1222,6 +1414,23 @@
         max-width: 420px;
         margin: 0 auto;
         width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-cv,
+      .hero-actions .btn-secondary,
+      .hero-actions .btn-ghost {
+        justify-content: center;
+        width: 100%;
+      }
+      .hero-portrait-meta {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -1305,14 +1514,19 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <!-- Left Column: Identity & Intro -->
-        <div>
+                <!-- Left Column: Identity & Intro -->
+        <div class="hero-copy">
           <div class="status-pill mono">
             <span class="status-pulse"></span>
             <span>Open to Freelance &amp; Creative Tech Projects</span>
           </div>
 
-          <h1 class="hero-name">Francis Adrian Idul</h1>
+          <p class="hero-eyebrow mono">Portfolio / Curriculum Vitae</p>
+          <h1 class="hero-name">
+            <span class="hero-name-main">Francis Adrian</span>
+            <span class="hero-name-accent">Idul<span class="hero-name-dot">.</span></span>
+          </h1>
+          <div class="hero-name-rule" aria-hidden="true"></div>
 
           <!-- Interactive Role Badges -->
           <div class="hero-roles" id="roleContainer">
@@ -1324,22 +1538,36 @@
 
           <!-- Personal Bio Quote -->
           <blockquote class="hero-quote">
-            “Ordinary person living my life in the uncertain journey, creative, intuitive, highly introverted.”
+            "Ordinary person living my life in the uncertain journey, creative, intuitive, highly introverted."
           </blockquote>
 
           <div class="hero-actions">
-            <a href="#showcase" class="btn-primary">Explore My Work ↓</a>
-            <a href="#skills" class="btn-secondary">View Tech Stack</a>
+            <a href="assets/Francis-Adrian-Idul-CV.pdf" download="Francis-Adrian-Idul-CV.pdf" class="btn-primary btn-cv" aria-label="Download Curriculum Vitae as PDF">
+              <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2h14v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download CV</span>
+              <span class="btn-cv-tag">PDF</span>
+            </a>
+            <a href="#showcase" class="btn-secondary">Explore My Work <span aria-hidden="true">&rarr;</span></a>
+            <a href="#skills" class="btn-ghost">View Tech Stack</a>
           </div>
+          <p class="hero-meta mono"><span class="hero-meta-dot" aria-hidden="true"></span>PDF &middot; 1 page &middot; Updated 2026</p>
         </div>
 
         <!-- Right Column: Profile Photo -->
         <div class="hero-visual">
-          <div class="image-slot-card">
+          <div class="image-slot-card hero-portrait-card">
             <div class="blank-canvas has-image" id="slot-portrait">
               <img src="images/profile.jpg" alt="Francis Adrian Idul Portrait" class="user-uploaded-img" width="800" height="880" />
             </div>
-
+            <div class="hero-portrait-meta">
+              <span class="hero-portrait-location">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                Damilag, Bukidnon, PH
+              </span>
+              <span class="hero-portrait-availability"><span class="availability-dot" aria-hidden="true"></span>Available for work</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1910,9 +2138,20 @@
   <!-- ========================================================================
        FOOTER
        ======================================================================== -->
-  <footer>
-    <div class="container">
-      <p>© <span id="currentYear"></span> Francis Adrian Idul. Built with HTML, CSS &amp; JavaScript.</p>
+    <footer>
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="currentYear"></span> Francis Adrian Idul. Built with HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-credentials" aria-label="Contact credentials">
+        <a class="footer-credential" href="mailto:francis.idul78@gmail.com">
+          <span class="footer-credential-label">Email:</span>
+          <span>francis.idul78@gmail.com</span>
+        </a>
+        <span class="footer-separator" aria-hidden="true">|</span>
+        <a class="footer-credential" href="tel:+639362035880">
+          <span class="footer-credential-label">Phone:</span>
+          <span>09362035880</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -2126,6 +2365,8 @@
           `Francis Adrian Idul\n` +
           `BSIT Student | Web & App Developer | 3D Artist | Digital Artist\n` +
           `Location: Damilag, Manolo Fortich, Bukidnon\n` +
+          `Email: francis.idul78@gmail.com\n` +
+          `Phone: 09362035880\n` +
           `GitHub: https://github.com/FrancisAdrianIdul33\n` +
           `LinkedIn: https://www.linkedin.com/in/francis-adrian-idul-b6ba09456/\n` +
           `Skills: JavaScript, TypeScript, React, Expo, Java, PHP, HTML, C++, ESP32, Supabase, Blender, AutoCAD, Figma, Inkscape, Git`;
