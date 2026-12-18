@@ -1250,7 +1250,7 @@
       inset: 0;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 1s ease;
     }
     .project-shot-slide.active {
       opacity: 1;
@@ -2212,8 +2212,8 @@
                 </div>
               </div>
               <p class="project-desc">Transportable off-grid solar power &amp; backup system with ESP32 IoT monitoring and our Expo app for real-time battery, solar, and load guidance — interactive prototype with live telemetry, appliance loads, overload alerts, and CSV/PDF exports.</p>
-              <div class="expo-links">
-                <a class="btn-secondary" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <div class="project-links">
+                <a class="btn-secondary" href="https://github.com/Team-AdlaWatt/AdlaWatt" target="_blank" rel="noopener noreferrer">Github <span aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
           </article>
@@ -2221,7 +2221,6 @@
           <!-- Slot 2: Web Development Project (Anonymous Student Feedback System) -->
           <article class="image-slot-card">
             <div class="project-shot-frame" id="anonFeedbackCarousel">
-              <button type="button" class="project-shot-btn prev" id="anonPrev" aria-label="Previous screenshot">&#8249;</button>
               <div class="project-shot-viewport">
                 <div class="project-shot-slide active">
                   <img src="images/projects/anonymous-feedback-1.png" alt="Anonymous Student Feedback System screenshot 1" class="project-shot-img" loading="lazy" />
@@ -2230,18 +2229,13 @@
                   <img src="images/projects/anonymous-feedback-2.png" alt="Anonymous Student Feedback System screenshot 2" class="project-shot-img" loading="lazy" />
                 </div>
               </div>
-              <button type="button" class="project-shot-btn next" id="anonNext" aria-label="Next screenshot">&#8250;</button>
-              <div class="project-shot-dots" aria-label="Screenshot position">
-                <button type="button" class="project-shot-dot active" data-slide="0" aria-label="Show screenshot 1" aria-pressed="true"></button>
-                <button type="button" class="project-shot-dot" data-slide="1" aria-label="Show screenshot 2" aria-pressed="false"></button>
-              </div>
             </div>
             <div class="project-meta">
               <span class="project-category mono">Web Development &middot; PHP &amp; MySQL</span>
               <h3 class="project-title">Anonymous Student Feedback System</h3>
               <p class="project-desc">Web-based anonymous feedback system for Northern Bukidnon State College (NBSC). Students can submit encrypted feedback anonymously, while managers access feedback through an admin-controlled review workflow.</p>
               <div class="project-links">
-                <a class="btn-secondary" href="https://github.com/NBSC-Anonymous-Student-Feedback-System/Anonymous_Student_Feedback_System" target="_blank" rel="noopener noreferrer">github <span aria-hidden="true">&nearr;</span></a>
+                <a class="btn-secondary" href="https://github.com/NBSC-Anonymous-Student-Feedback-System/Anonymous_Student_Feedback_System" target="_blank" rel="noopener noreferrer">Github <span aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
           </article>
@@ -2558,29 +2552,23 @@
       });
 
       /* ----------------------------------------------------------------------
-         ANONYMOUS FEEDBACK SCREENSHOT CAROUSEL
+         ANONYMOUS FEEDBACK SCREENSHOT CAROUSEL (auto slideshow)
          ---------------------------------------------------------------------- */
       const anonCarousel = document.getElementById('anonFeedbackCarousel');
       if (anonCarousel) {
         const anonSlides = Array.from(anonCarousel.querySelectorAll('.project-shot-slide'));
-        const anonDots = Array.from(anonCarousel.querySelectorAll('.project-shot-dot'));
-        const anonPrev = document.getElementById('anonPrev');
-        const anonNext = document.getElementById('anonNext');
         let anonIndex = 0;
+        const anonIntervalMs = 60000; // 1 minute per screenshot
 
         const showAnonSlide = (index) => {
           anonIndex = (index + anonSlides.length) % anonSlides.length;
           anonSlides.forEach((slide, i) => slide.classList.toggle('active', i === anonIndex));
-          anonDots.forEach((dot, i) => {
-            const active = i === anonIndex;
-            dot.classList.toggle('active', active);
-            dot.setAttribute('aria-pressed', String(active));
-          });
         };
 
-        anonPrev?.addEventListener('click', () => showAnonSlide(anonIndex - 1));
-        anonNext?.addEventListener('click', () => showAnonSlide(anonIndex + 1));
-        anonDots.forEach((dot, i) => dot.addEventListener('click', () => showAnonSlide(i)));
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion && anonSlides.length > 1) {
+          setInterval(() => showAnonSlide(anonIndex + 1), anonIntervalMs);
+        }
       }
 
       /* ----------------------------------------------------------------------
